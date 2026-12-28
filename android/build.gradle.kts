@@ -22,3 +22,19 @@ subprojects {
 tasks.register<Delete>("clean") {
     delete(rootProject.layout.buildDirectory)
 }
+
+// file_picker antigo compila contra android-34, mas uma dependencia dele
+// exige compileSdk 36+: forca 36 nos modulos de biblioteca (via reflexao,
+// sem depender da classe do AGP neste arquivo).
+subprojects {
+    afterEvaluate {
+        val android = extensions.findByName("android") ?: return@afterEvaluate
+        try {
+            android.javaClass
+                .getMethod("setCompileSdk", Integer::class.java)
+                .invoke(android, 36)
+        } catch (e: Exception) {
+            // modulo sem compileSdk ajustavel: segue como esta
+        }
+    }
+}

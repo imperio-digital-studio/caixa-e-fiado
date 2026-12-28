@@ -4,14 +4,14 @@ appId: br.com.imperiodigital.caixaefiado
 ---
 - launchApp:
     clearState: true
-- tapOn: "Fiado"
-- tapOn: "Novo nome"
-- tapOn: "Nome"
+- tapOn: ".*Fiado.*"
+- tapOn: ".*Novo nome.*"
+- tapOn: ".*Nome.*"
 - inputText: "Teste Império"
 - hideKeyboard
-- tapOn: "Salvar"
-- assertVisible: "Teste Império"
+- tapOn: ".*Salvar.*"
+- assertVisible: ".*Teste Império.*"
 - stopApp
 - launchApp
-- tapOn: "Fiado"
-- assertVisible: "Teste Império"
+- tapOn: ".*Fiado.*"
+- assertVisible: ".*Teste Império.*"

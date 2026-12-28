@@ -70,3 +70,17 @@ SoftPay, Ciro, Hesapsis. Nenhum nome, logo, texto ou tela foi copiado.
 - Na mesma versão (v1.0.1), a doação passou para a **campanha única da
   Império Digital** com botão + QR Code dentro do app:
   https://www.doativa.com/ajude-a-manter-o-orcamento-rapido-gratis-para-autonomos
+
+## Reconfirmação na esteira nova (28/12/2026, slot 3)
+
+Nova busca real `app controle de fiado caderneta de fiado mercadinho Google
+Play` mostrou os mesmos termos genéricos nos títulos: "Controle de fiado e
+crediário pelo celular" (Lojia), "FiaPay: Fiado, Caixa e Negócio",
+"Fiado em Ordem: Caderneta", "Caderneta de fiado digital: controle de
+fiado" (RECEON), "Controle de Fiado - CadêFiado" e "Lojia: Controle de
+Fiado" (Google Play). Marcas (Lojia, FiaPay, Fiado em Ordem, RECEON,
+CadêFiado) não usadas. Nome **Controle de Fiado e Caixa** mantido: começa
+pela frase genérica mais repetida e junta "caixa", o diferencial. Na
+v1.0.2 entraram a logo da Império Digital dentro do app, a escolha de tema
+claro/escuro/automático nos Ajustes e a esteira de dez testes; a doação
+segue só na campanha única com botão + QR Code.

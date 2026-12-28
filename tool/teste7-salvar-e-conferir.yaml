@@ -1,0 +1,17 @@
+# TESTE 7 — Salvar, fechar e conferir o dado (Maestro)
+# Cadastra um cliente no fiado, fecha o app, reabre: o nome continua lá.
+appId: br.com.imperiodigital.caixaefiado
+---
+- launchApp:
+    clearState: true
+- tapOn: "Fiado"
+- tapOn: "Novo nome"
+- tapOn: "Nome"
+- inputText: "Teste Império"
+- hideKeyboard
+- tapOn: "Salvar"
+- assertVisible: "Teste Império"
+- stopApp
+- launchApp
+- tapOn: "Fiado"
+- assertVisible: "Teste Império"

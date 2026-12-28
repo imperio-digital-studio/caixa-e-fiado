@@ -161,6 +161,38 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
     return ListView(
       padding: const EdgeInsets.all(16),
       children: [
+        Text('Tema', style: Theme.of(context).textTheme.titleMedium),
+        const SizedBox(height: 6),
+        const Text(
+          'Escolha como o app fica: claro, escuro ou automático '
+          '(segue o celular). A escolha fica guardada.',
+        ),
+        const SizedBox(height: 10),
+        ValueListenableBuilder<ThemeMode>(
+          valueListenable: temaNotifier,
+          builder: (context, modo, _) => SegmentedButton<ThemeMode>(
+            segments: const [
+              ButtonSegment(
+                value: ThemeMode.light,
+                icon: Icon(Icons.light_mode_outlined),
+                label: Text('Claro'),
+              ),
+              ButtonSegment(
+                value: ThemeMode.dark,
+                icon: Icon(Icons.dark_mode_outlined),
+                label: Text('Escuro'),
+              ),
+              ButtonSegment(
+                value: ThemeMode.system,
+                icon: Icon(Icons.brightness_auto_outlined),
+                label: Text('Automático'),
+              ),
+            ],
+            selected: {modo},
+            onSelectionChanged: (escolha) => guardarTema(escolha.first),
+          ),
+        ),
+        const SizedBox(height: 20),
         Text('Dados da loja', style: Theme.of(context).textTheme.titleMedium),
         const SizedBox(height: 10),
         Card(

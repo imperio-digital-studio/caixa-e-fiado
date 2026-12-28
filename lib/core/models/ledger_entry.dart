@@ -17,7 +17,7 @@ class LedgerEntry {
     required this.date,
     required this.kind,
     required this.delta,
-    this.paymentMethod = 'Cash',
+    this.paymentMethod = 'Dinheiro',
     this.invoiceId,
     this.note = '',
   });
@@ -37,9 +37,9 @@ class LedgerEntry {
     id: j['id'] as String,
     partyId: j['partyId'] as String? ?? '',
     date: DateTime.tryParse(j['date'] as String? ?? '') ?? DateTime.now(),
-    kind: j['kind'] as String? ?? 'Entry',
+    kind: j['kind'] as String? ?? 'Lançamento',
     delta: (j['delta'] as num? ?? 0).toDouble(),
-    paymentMethod: j['paymentMethod'] as String? ?? 'Cash',
+    paymentMethod: j['paymentMethod'] as String? ?? 'Dinheiro',
     invoiceId: j['invoiceId'] as String?,
     note: j['note'] as String? ?? '',
   );

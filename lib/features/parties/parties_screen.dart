@@ -36,20 +36,20 @@ class _PartiesScreenState extends ConsumerState<PartiesScreen> {
   Future<void> _recordPayment(Party party) async {
     final state = ref.read(shopProvider);
     final amount = TextEditingController();
-    var method = 'Cash';
+    var method = 'Dinheiro';
     final done = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
         title: Text(
           state.partyById(party.id)?.type == PartyType.customer
-              ? 'Payment received - ${party.name}'
-              : 'Payment made - ${party.name}',
+              ? 'Pagamento recebido - ${party.name}'
+              : 'Pagamento feito - ${party.name}',
         ),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
             Text(
-              'Current balance: ${money(state.profile, state.balanceOf(party.id))}',
+              'Saldo atual: ${money(state.profile, state.balanceOf(party.id))}',
             ),
             const SizedBox(height: 12),
             TextField(
@@ -58,28 +58,28 @@ class _PartiesScreenState extends ConsumerState<PartiesScreen> {
               keyboardType: const TextInputType.numberWithOptions(
                 decimal: true,
               ),
-              decoration: const InputDecoration(labelText: 'Amount'),
+              decoration: const InputDecoration(labelText: 'Valor'),
             ),
             const SizedBox(height: 10),
             DropdownButtonFormField<String>(
               initialValue: method,
-              decoration: const InputDecoration(labelText: 'Method'),
+              decoration: const InputDecoration(labelText: 'Forma de pagamento'),
               items: paymentMethods
-                  .where((m) => m != 'Udhaar')
+                  .where((m) => m != 'Fiado')
                   .map((m) => DropdownMenuItem(value: m, child: Text(m)))
                   .toList(),
-              onChanged: (v) => method = v ?? 'Cash',
+              onChanged: (v) => method = v ?? 'Dinheiro',
             ),
           ],
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx, false),
-            child: const Text('Cancel'),
+            child: const Text('Cancelar'),
           ),
           FilledButton(
             onPressed: () => Navigator.pop(ctx, true),
-            child: const Text('Save payment'),
+            child: const Text('Salvar pagamento'),
           ),
         ],
       ),
@@ -92,7 +92,7 @@ class _PartiesScreenState extends ConsumerState<PartiesScreen> {
             amount: parseAmount(amount.text),
             method: method,
           );
-      if (mounted) showMsg(context, 'Payment recorded.');
+      if (mounted) showMsg(context, 'Pagamento registrado.');
     }
   }
 
@@ -104,7 +104,7 @@ class _PartiesScreenState extends ConsumerState<PartiesScreen> {
       context: context,
       builder: (ctx) => StatefulBuilder(
         builder: (ctx, setLocal) => AlertDialog(
-          title: Text('Khata entry - ${party.name}'),
+          title: Text('Lançamento no fiado - ${party.name}'),
           content: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
@@ -114,31 +114,31 @@ class _PartiesScreenState extends ConsumerState<PartiesScreen> {
                 keyboardType: const TextInputType.numberWithOptions(
                   decimal: true,
                 ),
-                decoration: const InputDecoration(labelText: 'Amount'),
+                decoration: const InputDecoration(labelText: 'Valor'),
               ),
               const SizedBox(height: 10),
               TextField(
                 controller: note,
                 decoration: const InputDecoration(
-                  labelText: 'Note (e.g. previous udhaar, stock on credit)',
+                  labelText: 'Observação (ex.: fiado antigo, compra a prazo)',
                 ),
               ),
               const SizedBox(height: 10),
               DropdownButtonFormField<bool>(
                 initialValue: true,
-                decoration: const InputDecoration(labelText: 'Effect'),
+                decoration: const InputDecoration(labelText: 'Efeito'),
                 items: [
                   DropdownMenuItem(
                     value: true,
                     child: Text(
                       party.type == PartyType.customer
-                          ? 'Balance increases (they took udhaar)'
-                          : 'Balance increases (we took stock on credit)',
+                          ? 'Saldo aumenta (levou fiado)'
+                          : 'Saldo aumenta (compramos a prazo)',
                     ),
                   ),
                   const DropdownMenuItem(
                     value: false,
-                    child: Text('Balance decreases'),
+                    child: Text('Saldo diminui (pagamento)'),
                   ),
                 ],
                 onChanged: (v) => setLocal(() => increases = v ?? true),
@@ -148,11 +148,11 @@ class _PartiesScreenState extends ConsumerState<PartiesScreen> {
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(ctx, false),
-              child: const Text('Cancel'),
+              child: const Text('Cancelar'),
             ),
             FilledButton(
               onPressed: () => Navigator.pop(ctx, true),
-              child: const Text('Save entry'),
+              child: const Text('Salvar lançamento'),
             ),
           ],
         ),
@@ -166,7 +166,7 @@ class _PartiesScreenState extends ConsumerState<PartiesScreen> {
             // supplier credit purchases that never pass through the POS.
             _entryFor(party, amount.text, note.text, increases),
           );
-      if (mounted) showMsg(context, 'Khata entry saved.');
+      if (mounted) showMsg(context, 'Lançamento salvo.');
     }
   }
 
@@ -195,12 +195,12 @@ class _PartiesScreenState extends ConsumerState<PartiesScreen> {
                   ButtonSegment(
                     value: PartyType.customer,
                     icon: Icon(Icons.people_outline, size: 17),
-                    label: Text('Customers'),
+                    label: Text('Clientes'),
                   ),
                   ButtonSegment(
                     value: PartyType.supplier,
                     icon: Icon(Icons.local_shipping_outlined, size: 17),
-                    label: Text('Suppliers'),
+                    label: Text('Fornecedores'),
                   ),
                 ],
                 selected: {_tab},
@@ -221,7 +221,7 @@ class _PartiesScreenState extends ConsumerState<PartiesScreen> {
         const SizedBox(height: 10),
         TextField(
           decoration: const InputDecoration(
-            hintText: 'Search name or phone...',
+            hintText: 'Buscar nome ou telefone...',
             prefixIcon: Icon(Icons.search, size: 20),
           ),
           onChanged: (v) => setState(() => _query = v.toLowerCase().trim()),
@@ -231,8 +231,8 @@ class _PartiesScreenState extends ConsumerState<PartiesScreen> {
           alignment: Alignment.centerLeft,
           child: Text(
             _tab == PartyType.customer
-                ? 'Total to receive: ${money(p, state.totalReceivables)}'
-                : 'Total to pay: ${money(p, state.totalPayables)}',
+                ? 'Total a receber: ${money(p, state.totalReceivables)}'
+                : 'Total a pagar: ${money(p, state.totalPayables)}',
             style: Theme.of(context).textTheme.bodySmall,
           ),
         ),
@@ -241,9 +241,9 @@ class _PartiesScreenState extends ConsumerState<PartiesScreen> {
           child: parties.isEmpty
               ? const EmptyState(
                   icon: Icons.menu_book_outlined,
-                  title: 'No names yet',
+                  title: 'Nenhum nome ainda',
                   message:
-                      'Add a customer or supplier to start their khata. Every udhaar bill and payment lands here automatically.',
+                      'Cadastre um cliente ou fornecedor para começar a caderneta. Toda venda fiada e todo pagamento entram aqui automaticamente.',
                 )
               : ListView.separated(
                   itemCount: parties.length,
@@ -262,17 +262,17 @@ class _PartiesScreenState extends ConsumerState<PartiesScreen> {
                         [
                           if (party.phone.isNotEmpty) party.phone,
                           if (since != null)
-                            'due since ${dateFmt(since)} ($age days)',
+                            'desde ${dateFmt(since)} ($age dias)',
                           if (party.creditLimit > 0)
-                            'limit ${moneyShort(p, party.creditLimit)}',
+                            'limite ${moneyShort(p, party.creditLimit)}',
                         ].join(' - '),
                       ),
                       trailing: Text(
                         balance > 0.009
                             ? money(p, balance)
                             : balance < -0.009
-                            ? '${money(p, balance)} adv.'
-                            : 'Clear',
+                            ? '${money(p, balance)} adiantado'
+                            : 'Limpar',
                         style: TextStyle(
                           fontWeight: FontWeight.w700,
                           color: balance > 0.009
@@ -291,9 +291,9 @@ class _PartiesScreenState extends ConsumerState<PartiesScreen> {
     final detailPane = _selected == null
         ? const EmptyState(
             icon: Icons.touch_app_outlined,
-            title: 'Select a name',
+            title: 'Escolha um nome',
             message:
-                'Pick a customer or supplier to see their full khata, record a payment, or send a WhatsApp reminder.',
+                'Escolha um cliente ou fornecedor para ver a caderneta completa, registrar um pagamento ou cobrar pelo WhatsApp.',
           )
         : _PartyDetail(
             party: state.partyById(_selected!.id) ?? _selected!,
@@ -344,9 +344,9 @@ LedgerEntry _entryFor(
     id: newId(),
     partyId: party.id,
     date: DateTime.now(),
-    kind: note.trim().isEmpty ? 'Manual khata entry' : note.trim(),
+    kind: note.trim().isEmpty ? 'Lançamento manual no fiado' : note.trim(),
     delta: (increases ? 1 : -1) * parseAmount(amountText),
-    paymentMethod: 'Udhaar',
+    paymentMethod: 'Fiado',
     note: note.trim(),
   );
 }
@@ -406,7 +406,7 @@ class _PartyDetail extends ConsumerWidget {
               IconButton(
                 onPressed: onEdit,
                 icon: const Icon(Icons.edit_outlined, size: 19),
-                tooltip: 'Edit',
+                tooltip: 'Editar',
               ),
             ],
           ),
@@ -414,14 +414,14 @@ class _PartyDetail extends ConsumerWidget {
           Container(
             padding: const EdgeInsets.all(12),
             decoration: BoxDecoration(
-              color: AppTheme.background,
+              color: Theme.of(context).colorScheme.surfaceContainerHighest,
               borderRadius: BorderRadius.circular(8),
-              border: Border.all(color: AppTheme.border),
+              border: Border.all(color: Theme.of(context).colorScheme.outlineVariant),
             ),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                const Text('Current balance'),
+                const Text('Saldo atual'),
                 Text(
                   money(p, balance),
                   style: const TextStyle(
@@ -440,12 +440,12 @@ class _PartyDetail extends ConsumerWidget {
               FilledButton.icon(
                 onPressed: onPayment,
                 icon: const Icon(Icons.payments_outlined, size: 17),
-                label: const Text('Record payment'),
+                label: const Text('Registrar pagamento'),
               ),
               OutlinedButton.icon(
                 onPressed: onEntry,
                 icon: const Icon(Icons.post_add_outlined, size: 17),
-                label: const Text('Khata entry'),
+                label: const Text('Lançamento no fiado'),
               ),
               if (party.phone.isNotEmpty && balance > 0.009)
                 OutlinedButton.icon(
@@ -459,7 +459,7 @@ class _PartyDetail extends ConsumerWidget {
                     ),
                   ),
                   icon: const Icon(Icons.chat_outlined, size: 17),
-                  label: const Text('WhatsApp reminder'),
+                  label: const Text('Cobrar no WhatsApp'),
                 ),
             ],
           ),
@@ -467,10 +467,10 @@ class _PartyDetail extends ConsumerWidget {
           const Divider(height: 1),
           Expanded(
             child: entries.isEmpty && party.openingBalance == 0
-                ? const Center(
+                ? Center(
                     child: Text(
-                      'No khata entries yet.',
-                      style: TextStyle(color: AppTheme.muted),
+                      'Nenhum lançamento no fiado ainda.',
+                      style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant),
                     ),
                   )
                 : ListView(
@@ -478,7 +478,7 @@ class _PartyDetail extends ConsumerWidget {
                       if (party.openingBalance != 0)
                         ListTile(
                           dense: true,
-                          title: const Text('Opening balance'),
+                          title: const Text('Saldo inicial'),
                           subtitle: Text(dateFmt(party.createdAt)),
                           trailing: Text(
                             money(p, party.openingBalance),
@@ -506,7 +506,7 @@ class _PartyDetail extends ConsumerWidget {
                                 ),
                               ),
                               Text(
-                                'Bal ${money(p, runningById[e.id] ?? 0)}',
+                                'Saldo ${money(p, runningById[e.id] ?? 0)}',
                                 style: Theme.of(context).textTheme.bodySmall,
                               ),
                             ],
@@ -566,7 +566,7 @@ class _PartyFormState extends State<_PartyForm> {
   @override
   Widget build(BuildContext context) {
     return AlertDialog(
-      title: Text(widget.existing == null ? 'Add name' : 'Edit name'),
+      title: Text(widget.existing == null ? 'Novo nome' : 'Editar nome'),
       content: SizedBox(
         width: 420,
         child: Form(
@@ -579,11 +579,11 @@ class _PartyFormState extends State<_PartyForm> {
                   segments: const [
                     ButtonSegment(
                       value: PartyType.customer,
-                      label: Text('Customer'),
+                      label: Text('Cliente'),
                     ),
                     ButtonSegment(
                       value: PartyType.supplier,
-                      label: Text('Supplier'),
+                      label: Text('Fornecedor'),
                     ),
                   ],
                   selected: {_type},
@@ -593,7 +593,7 @@ class _PartyFormState extends State<_PartyForm> {
                 TextFormField(
                   controller: _name,
                   autofocus: true,
-                  decoration: const InputDecoration(labelText: 'Name'),
+                  decoration: const InputDecoration(labelText: 'Nome'),
                   validator: requiredText,
                 ),
                 const SizedBox(height: 10),
@@ -601,13 +601,13 @@ class _PartyFormState extends State<_PartyForm> {
                   controller: _phone,
                   keyboardType: TextInputType.phone,
                   decoration: const InputDecoration(
-                    labelText: 'Mobile / WhatsApp number',
+                    labelText: 'Celular / WhatsApp',
                   ),
                 ),
                 const SizedBox(height: 10),
                 TextFormField(
                   controller: _address,
-                  decoration: const InputDecoration(labelText: 'Address'),
+                  decoration: const InputDecoration(labelText: 'Endereço'),
                 ),
                 const SizedBox(height: 10),
                 Row(
@@ -619,7 +619,7 @@ class _PartyFormState extends State<_PartyForm> {
                           decimal: true,
                         ),
                         decoration: const InputDecoration(
-                          labelText: 'Opening balance (old khata)',
+                          labelText: 'Saldo inicial (caderneta antiga)',
                         ),
                       ),
                     ),
@@ -631,7 +631,7 @@ class _PartyFormState extends State<_PartyForm> {
                           decimal: true,
                         ),
                         decoration: const InputDecoration(
-                          labelText: 'Credit limit (0 = no limit)',
+                          labelText: 'Limite de fiado (0 = sem limite)',
                         ),
                       ),
                     ),
@@ -645,7 +645,7 @@ class _PartyFormState extends State<_PartyForm> {
       actions: [
         TextButton(
           onPressed: () => Navigator.pop(context),
-          child: const Text('Cancel'),
+          child: const Text('Cancelar'),
         ),
         FilledButton(
           onPressed: () {
@@ -665,7 +665,7 @@ class _PartyFormState extends State<_PartyForm> {
               ),
             );
           },
-          child: const Text('Save'),
+          child: const Text('Salvar'),
         ),
       ],
     );

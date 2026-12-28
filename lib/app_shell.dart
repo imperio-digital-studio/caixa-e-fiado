@@ -67,15 +67,15 @@ class _AppShellState extends ConsumerState<AppShell> {
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
               decoration: BoxDecoration(
-                color: const Color(0xFFE7F3EE),
+                color: Theme.of(context).colorScheme.primaryContainer,
                 borderRadius: BorderRadius.circular(20),
               ),
-              child: const Text(
-                'Offline - data on this device',
+              child: Text(
+                'Offline — dados neste aparelho',
                 style: TextStyle(
                   fontSize: 11,
                   fontWeight: FontWeight.w600,
-                  color: Color(0xFF0B6E4F),
+                  color: Theme.of(context).colorScheme.onPrimaryContainer,
                 ),
               ),
             ),
@@ -92,7 +92,7 @@ class _AppShellState extends ConsumerState<AppShell> {
               leading: const Padding(
                 padding: EdgeInsets.symmetric(vertical: 14),
                 child: Text(
-                  'DukaanERP',
+                  '👑 Caixa e Fiado',
                   style: TextStyle(fontWeight: FontWeight.w800, fontSize: 13.5),
                 ),
               ),

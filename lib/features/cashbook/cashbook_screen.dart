@@ -9,14 +9,14 @@ import '../../core/utils/format.dart';
 import '../../core/widgets/common.dart';
 
 const expenseCategories = [
-  'General',
-  'Rent',
-  'Utilities',
-  'Salary',
-  'Stock Purchase',
-  'Transport',
-  'Food',
-  'Repair',
+  'Geral',
+  'Aluguel',
+  'Luz/água/internet',
+  'Salário',
+  'Compra de estoque',
+  'Transporte',
+  'Alimentação',
+  'Conserto',
 ];
 
 class CashbookScreen extends ConsumerStatefulWidget {
@@ -32,13 +32,13 @@ class _CashbookScreenState extends ConsumerState<CashbookScreen> {
   Future<void> _addExpense() async {
     final title = TextEditingController();
     final amount = TextEditingController();
-    var category = 'General';
-    var method = 'Cash';
+    var category = 'Geral';
+    var method = 'Dinheiro';
     final form = GlobalKey<FormState>();
     final done = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: const Text('Add expense'),
+        title: const Text('Nova despesa'),
         content: SizedBox(
           width: 400,
           child: Form(
@@ -50,7 +50,7 @@ class _CashbookScreenState extends ConsumerState<CashbookScreen> {
                   controller: title,
                   autofocus: true,
                   decoration: const InputDecoration(
-                    labelText: 'What was it for?',
+                    labelText: 'Para que foi?',
                   ),
                   validator: requiredText,
                 ),
@@ -60,7 +60,7 @@ class _CashbookScreenState extends ConsumerState<CashbookScreen> {
                   keyboardType: const TextInputType.numberWithOptions(
                     decimal: true,
                   ),
-                  decoration: const InputDecoration(labelText: 'Amount'),
+                  decoration: const InputDecoration(labelText: 'Valor'),
                   validator: requiredText,
                 ),
                 const SizedBox(height: 10),
@@ -70,14 +70,14 @@ class _CashbookScreenState extends ConsumerState<CashbookScreen> {
                       child: DropdownButtonFormField<String>(
                         initialValue: category,
                         decoration: const InputDecoration(
-                          labelText: 'Category',
+                          labelText: 'Categoria',
                         ),
                         items: expenseCategories
                             .map(
                               (c) => DropdownMenuItem(value: c, child: Text(c)),
                             )
                             .toList(),
-                        onChanged: (v) => category = v ?? 'General',
+                        onChanged: (v) => category = v ?? 'Geral',
                       ),
                     ),
                     const SizedBox(width: 10),
@@ -85,15 +85,15 @@ class _CashbookScreenState extends ConsumerState<CashbookScreen> {
                       child: DropdownButtonFormField<String>(
                         initialValue: method,
                         decoration: const InputDecoration(
-                          labelText: 'Paid from',
+                          labelText: 'Pago de',
                         ),
                         items: paymentMethods
-                            .where((m) => m != 'Udhaar')
+                            .where((m) => m != 'Fiado')
                             .map(
                               (m) => DropdownMenuItem(value: m, child: Text(m)),
                             )
                             .toList(),
-                        onChanged: (v) => method = v ?? 'Cash',
+                        onChanged: (v) => method = v ?? 'Dinheiro',
                       ),
                     ),
                   ],
@@ -105,13 +105,13 @@ class _CashbookScreenState extends ConsumerState<CashbookScreen> {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx, false),
-            child: const Text('Cancel'),
+            child: const Text('Cancelar'),
           ),
           FilledButton(
             onPressed: () {
               if (form.currentState!.validate()) Navigator.pop(ctx, true);
             },
-            child: const Text('Save expense'),
+            child: const Text('Salvar despesa'),
           ),
         ],
       ),
@@ -144,7 +144,7 @@ class _CashbookScreenState extends ConsumerState<CashbookScreen> {
         .where((e) => isSameDay(e.date, _day))
         .fold(0.0, (sum, e) => sum + e.amount);
     final ledgerPaymentsIn = state.ledger
-        .where((e) => isSameDay(e.date, _day) && e.kind == 'Payment received')
+        .where((e) => isSameDay(e.date, _day) && e.kind == 'Pagamento recebido')
         .fold(0.0, (sum, e) => sum - e.delta);
     final cashNet = dayReceived + ledgerPaymentsIn - dayExpenses;
 
@@ -178,7 +178,7 @@ class _CashbookScreenState extends ConsumerState<CashbookScreen> {
             if (!isSameDay(_day, DateTime.now()))
               TextButton(
                 onPressed: () => setState(() => _day = DateTime.now()),
-                child: const Text('Today'),
+                child: const Text('Hoje'),
               ),
             const Spacer(),
             FilledButton.icon(
@@ -194,26 +194,26 @@ class _CashbookScreenState extends ConsumerState<CashbookScreen> {
             final cols = c.maxWidth > 900 ? 4 : 2;
             final cards = [
               KpiCard(
-                label: 'Sales on ${dateFmt(_day)}',
+                label: 'Vendas em ${dateFmt(_day)}',
                 value: money(p, daySales),
                 icon: Icons.receipt_long_outlined,
               ),
               KpiCard(
-                label: 'Money received',
+                label: 'Dinheiro recebido',
                 value: money(p, dayReceived + ledgerPaymentsIn),
                 icon: Icons.payments_outlined,
                 sub: ledgerPaymentsIn > 0
-                    ? 'incl. khata payments ${money(p, ledgerPaymentsIn)}'
+                    ? 'incl. pagamentos do fiado ${money(p, ledgerPaymentsIn)}'
                     : null,
               ),
               KpiCard(
-                label: 'Expenses',
+                label: 'Despesas',
                 value: money(p, dayExpenses),
                 icon: Icons.outbox_outlined,
                 accent: AppTheme.danger,
               ),
               KpiCard(
-                label: 'Net cash movement',
+                label: 'Movimento líquido do caixa',
                 value: money(p, cashNet),
                 icon: Icons.account_balance_wallet_outlined,
                 accent: cashNet >= 0 ? AppTheme.primary : AppTheme.danger,
@@ -234,9 +234,9 @@ class _CashbookScreenState extends ConsumerState<CashbookScreen> {
           },
         ),
         SectionTitle(
-          'Expenses',
+          'Despesas',
           trailing: Text(
-            'This month: ${money(p, monthExpenses)}',
+            'Este mês: ${money(p, monthExpenses)}',
             style: Theme.of(context).textTheme.bodySmall,
           ),
         ),
@@ -245,7 +245,7 @@ class _CashbookScreenState extends ConsumerState<CashbookScreen> {
               ? const Padding(
                   padding: EdgeInsets.all(16),
                   child: Text(
-                    'No expenses recorded yet. Rent, bijli, salary - write them here so the day closes honestly.',
+                    'Nenhuma despesa ainda. Aluguel, luz, salário — anote aqui para fechar o dia certo.',
                   ),
                 )
               : Column(
@@ -268,10 +268,10 @@ class _CashbookScreenState extends ConsumerState<CashbookScreen> {
                               ),
                             ),
                             IconButton(
-                              icon: const Icon(
+                              icon: Icon(
                                 Icons.delete_outline,
                                 size: 17,
-                                color: AppTheme.muted,
+                                color: Theme.of(context).colorScheme.onSurfaceVariant,
                               ),
                               onPressed: () => ref
                                   .read(shopProvider.notifier)
@@ -284,7 +284,7 @@ class _CashbookScreenState extends ConsumerState<CashbookScreen> {
                 ),
         ),
         if (categories.isNotEmpty) ...[
-          const SectionTitle('Where the money goes (all time)'),
+          const SectionTitle('Para onde vai o dinheiro (total)'),
           Card(
             child: Column(
               children: [

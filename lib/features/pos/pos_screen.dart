@@ -37,7 +37,7 @@ class _PosScreenState extends ConsumerState<PosScreen> {
   final List<_CartLine> _cart = [];
   String _query = '';
   Party? _party;
-  String _method = 'Cash';
+  String _method = 'Dinheiro';
   double? _taxRate;
   bool _paidTouched = false;
 
@@ -75,7 +75,7 @@ class _PosScreenState extends ConsumerState<PosScreen> {
     setState(() {
       _cart.clear();
       _party = null;
-      _method = 'Cash';
+      _method = 'Dinheiro';
       _discount.text = '0';
       _paid.text = '';
       _paidTouched = false;
@@ -88,13 +88,13 @@ class _PosScreenState extends ConsumerState<PosScreen> {
 
   Future<void> _save() async {
     if (_cart.isEmpty) {
-      showMsg(context, 'Add at least one item to the bill.');
+      showMsg(context, 'Adicione pelo menos um item à venda.');
       return;
     }
     if (_due > 0.009 && _party == null) {
       showMsg(
         context,
-        'This bill has a balance. Select a customer for the udhaar khata, or collect the full amount.',
+        'Esta venda ficou com saldo. Escolha o cliente do fiado, ou receba o valor total.',
       );
       return;
     }
@@ -104,8 +104,8 @@ class _PosScreenState extends ConsumerState<PosScreen> {
       if (_due > 0 && projected > _party!.creditLimit) {
         final ok = await confirmDialog(
           context,
-          'Credit limit crossed',
-          '${_party!.name} has a credit limit of ${money(state.profile, _party!.creditLimit)}. This bill takes their balance to ${money(state.profile, projected)}. Save anyway?',
+          'Limite de fiado estourado',
+          '${_party!.name} tem limite de fiado de ${money(state.profile, _party!.creditLimit)}. Esta venda leva o saldo para ${money(state.profile, projected)}. Salvar mesmo assim?',
         );
         if (!ok || !mounted) return;
       }
@@ -128,7 +128,7 @@ class _PosScreenState extends ConsumerState<PosScreen> {
       discount: _discountVal,
       taxRate: _taxRate ?? ref.read(shopProvider).profile.defaultTaxRate,
       paidAmount: _paidVal,
-      paymentMethod: _method == 'Udhaar' ? 'Udhaar' : _method,
+      paymentMethod: _method == 'Fiado' ? 'Fiado' : _method,
     );
     if (!mounted) return;
     final profile = ref.read(shopProvider).profile;
@@ -137,14 +137,14 @@ class _PosScreenState extends ConsumerState<PosScreen> {
     showDialog(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: Text('Bill ${invoice.number} saved'),
+        title: Text('Venda ${invoice.number} salva'),
         content: Text(
-          'Total ${money(profile, invoice.total)} - Paid ${money(profile, invoice.paidAmount)}${invoice.balanceDue > 0 ? '\nBalance on khata: ${money(profile, invoice.balanceDue)}' : ''}',
+          'Total ${money(profile, invoice.total)} - Pago ${money(profile, invoice.paidAmount)}${invoice.balanceDue > 0 ? '\nSaldo no fiado: ${money(profile, invoice.balanceDue)}' : ''}',
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx),
-            child: const Text('Done'),
+            child: const Text('Pronto'),
           ),
           if (partyPhone.isNotEmpty)
             OutlinedButton.icon(
@@ -212,10 +212,10 @@ class _PosScreenState extends ConsumerState<PosScreen> {
           child: products.isEmpty
               ? EmptyState(
                   icon: Icons.inventory_2_outlined,
-                  title: 'No products found',
+                  title: 'Nenhum produto encontrado',
                   message: state.products.isEmpty
-                      ? 'Add products in Inventory, or load sample data from the Dashboard.'
-                      : 'Try a different name, SKU or category.',
+                      ? 'Cadastre produtos no Estoque, ou carregue os dados de exemplo no Início.'
+                      : 'Tente outro nome, código ou categoria.',
                 )
               : ListView.separated(
                   itemCount: products.length,
@@ -226,7 +226,7 @@ class _PosScreenState extends ConsumerState<PosScreen> {
                       dense: true,
                       title: Text(prod.name),
                       subtitle: Text(
-                        '${prod.category} - Stock ${qty(prod.stock)} ${prod.unit}${prod.sku.isNotEmpty ? ' - ${prod.sku}' : ''}',
+                        '${prod.category} - Estoque ${qty(prod.stock)} ${prod.unit}${prod.sku.isNotEmpty ? ' - ${prod.sku}' : ''}',
                       ),
                       trailing: Row(
                         mainAxisSize: MainAxisSize.min,
@@ -242,7 +242,7 @@ class _PosScreenState extends ConsumerState<PosScreen> {
                               color: AppTheme.primary,
                             ),
                             onPressed: () => _add(prod),
-                            tooltip: 'Add to bill',
+                            tooltip: 'Adicionar à venda',
                           ),
                         ],
                       ),
@@ -278,10 +278,10 @@ class _PosScreenState extends ConsumerState<PosScreen> {
             const SizedBox(height: 6),
             Expanded(
               child: _cart.isEmpty
-                  ? const Center(
+                  ? Center(
                       child: Text(
-                        'Tap a product to add it here.',
-                        style: TextStyle(color: AppTheme.muted),
+                        'Toque em um produto para adicionar aqui.',
+                        style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant),
                       ),
                     )
                   : ListView(
@@ -430,13 +430,13 @@ class _PosScreenState extends ConsumerState<PosScreen> {
                   child: DropdownButtonFormField<String>(
                     initialValue: _method,
                     isExpanded: true,
-                    decoration: const InputDecoration(labelText: 'Method'),
+                    decoration: const InputDecoration(labelText: 'Forma de pagamento'),
                     items: paymentMethods
                         .map((m) => DropdownMenuItem(value: m, child: Text(m)))
                         .toList(),
                     onChanged: (v) => setState(() {
-                      _method = v ?? 'Cash';
-                      if (_method == 'Udhaar') {
+                      _method = v ?? 'Dinheiro';
+                      if (_method == 'Fiado') {
                         _paid.text = '0';
                         _paidTouched = true;
                       }
@@ -466,7 +466,7 @@ class _PosScreenState extends ConsumerState<PosScreen> {
               Padding(
                 padding: const EdgeInsets.only(top: 4),
                 child: Text(
-                  '${s.balance} (udhaar): ${money(p, _due)}',
+                  '${s.balance} (fiado): ${money(p, _due)}',
                   style: const TextStyle(
                     color: AppTheme.warning,
                     fontWeight: FontWeight.w600,

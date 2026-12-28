@@ -1,11 +1,11 @@
 {
-  "name": "DukaanERP",
-  "short_name": "DukaanERP",
+  "name": "Caixa e Fiado",
+  "short_name": "Caixa e Fiado",
   "start_url": ".",
   "display": "standalone",
-  "background_color": "#0B6E4F",
-  "theme_color": "#0B6E4F",
-  "description": "Free offline ERP, POS and udhaar khata for small shops.",
+  "background_color": "#2563EB",
+  "theme_color": "#2563EB",
+  "description": "Caixa, estoque e caderneta de fiado grátis e offline para mercadinhos. Império Digital.",
   "orientation": "portrait-primary",
   "prefer_related_applications": false,
   "icons": [

@@ -1,28 +1,35 @@
 import 'package:flutter/material.dart';
 
+/// Tema do Caixa e Fiado (Império Digital): azul royal da categoria
+/// vendas/fiado, claro, escuro e automático do sistema.
 class AppTheme {
-  static const primary = Color(0xFF0B6E4F);
-  static const primaryDark = Color(0xFF084C37);
-  static const ink = Color(0xFF17211D);
-  static const muted = Color(0xFF68766F);
-  static const border = Color(0xFFE3E8E5);
-  static const surface = Colors.white;
-  static const background = Color(0xFFF5F7F6);
+  static const primary = Color(0xFF2563EB);
+  static const primaryDark = Color(0xFF1D4ED8);
+  static const gold = Color(0xFFD4A017);
   static const danger = Color(0xFFB3261E);
   static const warning = Color(0xFF9A6A00);
 
-  static ThemeData light() {
+  static ThemeData light() => _build(Brightness.light);
+  static ThemeData dark() => _build(Brightness.dark);
+
+  static ThemeData _build(Brightness brightness) {
+    final dark = brightness == Brightness.dark;
     final scheme = ColorScheme.fromSeed(
       seedColor: primary,
-      primary: primary,
-      surface: surface,
-      brightness: Brightness.light,
+      primary: dark ? const Color(0xFF60A5FA) : primary,
+      brightness: brightness,
     );
+    final ink = scheme.onSurface;
+    final muted = scheme.onSurfaceVariant;
+    final border = scheme.outlineVariant;
+    final surface = scheme.surface;
     return ThemeData(
       useMaterial3: true,
       colorScheme: scheme,
-      scaffoldBackgroundColor: background,
-      textTheme: const TextTheme(
+      scaffoldBackgroundColor: dark
+          ? const Color(0xFF0B1220)
+          : const Color(0xFFF4F7FE),
+      textTheme: TextTheme(
         headlineSmall: TextStyle(
           fontSize: 22,
           fontWeight: FontWeight.w700,
@@ -41,7 +48,7 @@ class AppTheme {
         bodyMedium: TextStyle(fontSize: 14, color: ink),
         bodySmall: TextStyle(fontSize: 12.5, color: muted),
       ),
-      appBarTheme: const AppBarTheme(
+      appBarTheme: AppBarTheme(
         backgroundColor: surface,
         foregroundColor: ink,
         elevation: 0,
@@ -57,7 +64,7 @@ class AppTheme {
         elevation: 0,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(10),
-          side: const BorderSide(color: border),
+          side: BorderSide(color: border),
         ),
         margin: EdgeInsets.zero,
       ),
@@ -71,21 +78,21 @@ class AppTheme {
         ),
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(8),
-          borderSide: const BorderSide(color: border),
+          borderSide: BorderSide(color: border),
         ),
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(8),
-          borderSide: const BorderSide(color: border),
+          borderSide: BorderSide(color: border),
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(8),
-          borderSide: const BorderSide(color: primary, width: 1.4),
+          borderSide: BorderSide(color: scheme.primary, width: 1.4),
         ),
       ),
       filledButtonTheme: FilledButtonThemeData(
         style: FilledButton.styleFrom(
-          backgroundColor: primary,
-          foregroundColor: Colors.white,
+          backgroundColor: scheme.primary,
+          foregroundColor: scheme.onPrimary,
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
           textStyle: const TextStyle(fontWeight: FontWeight.w600),
@@ -94,12 +101,12 @@ class AppTheme {
       outlinedButtonTheme: OutlinedButtonThemeData(
         style: OutlinedButton.styleFrom(
           foregroundColor: ink,
-          side: const BorderSide(color: border),
+          side: BorderSide(color: border),
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
           padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 11),
         ),
       ),
-      dataTableTheme: const DataTableThemeData(
+      dataTableTheme: DataTableThemeData(
         headingTextStyle: TextStyle(
           fontSize: 12.5,
           fontWeight: FontWeight.w700,
@@ -108,11 +115,11 @@ class AppTheme {
         dataTextStyle: TextStyle(fontSize: 13.5, color: ink),
         dividerThickness: 0.6,
       ),
-      navigationRailTheme: const NavigationRailThemeData(
+      navigationRailTheme: NavigationRailThemeData(
         backgroundColor: surface,
-        selectedIconTheme: IconThemeData(color: primary),
+        selectedIconTheme: IconThemeData(color: scheme.primary),
         selectedLabelTextStyle: TextStyle(
-          color: primary,
+          color: scheme.primary,
           fontWeight: FontWeight.w600,
           fontSize: 12,
         ),
@@ -120,7 +127,7 @@ class AppTheme {
       ),
       navigationBarTheme: NavigationBarThemeData(
         backgroundColor: surface,
-        indicatorColor: primary.withValues(alpha: 0.12),
+        indicatorColor: scheme.primary.withValues(alpha: 0.14),
         labelTextStyle: WidgetStateProperty.resolveWith(
           (states) => TextStyle(
             fontSize: 11.5,

@@ -12,6 +12,7 @@ import '../../core/models/company_profile.dart';
 import '../../core/services/backup_service.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/utils/format.dart';
+import '../../core/widgets/apoiar.dart';
 import '../../core/widgets/common.dart';
 
 class SettingsScreen extends ConsumerStatefulWidget {
@@ -65,7 +66,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
     final text = BackupService.buildBackupFile(state);
     final stamp = DateTime.now().toIso8601String().substring(0, 10);
     await FileSaver.instance.saveFile(
-      name: 'dukaanerp-backup-$stamp',
+      name: 'caixa-e-fiado-backup-$stamp',
       bytes: Uint8List.fromList(utf8.encode(text)),
       ext: 'erpbackup',
       mimeType: MimeType.other,
@@ -73,7 +74,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
     if (mounted) {
       showMsg(
         context,
-        'Backup file downloaded. Keep it on your phone, USB or Google Drive - it holds your whole dukaan.',
+        'Backup baixado. Guarde no celular, no pen drive ou na nuvem — ele guarda a loja inteira.',
       );
     }
   }
@@ -87,7 +88,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
     if (result == null || result.files.isEmpty) return;
     final bytes = result.files.first.bytes;
     if (bytes == null) {
-      if (mounted) showMsg(context, 'Could not read that file.');
+      if (mounted) showMsg(context, 'Não foi possível ler esse arquivo.');
       return;
     }
     BackupPreview preview;
@@ -97,44 +98,44 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
       if (mounted) showMsg(context, e.message);
       return;
     } catch (_) {
-      if (mounted) showMsg(context, 'That file could not be read as a backup.');
+      if (mounted) showMsg(context, 'Não foi possível ler esse arquivo como backup.');
       return;
     }
     if (!mounted) return;
     final choice = await showDialog<String>(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: const Text('Restore this backup?'),
+        title: const Text('Restaurar este backup?'),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              'Shop: ${preview.shopName}',
+              'Loja: ${preview.shopName}',
               style: const TextStyle(fontWeight: FontWeight.w600),
             ),
-            Text('Exported: ${dateTimeFmt(preview.exportedAt)}'),
+            Text('Exportado em: ${dateTimeFmt(preview.exportedAt)}'),
             const SizedBox(height: 10),
             for (final e in preview.counts.entries)
               Text('${e.key}: ${e.value}'),
             const SizedBox(height: 12),
             const Text(
-              'Replace wipes the data currently in this browser/app and restores the file. Merge keeps current data and adds or updates records from the file by ID.',
+              'Substituir apaga os dados atuais do app e restaura o arquivo. Mesclar mantém os dados atuais e adiciona ou atualiza os registros do arquivo.',
             ),
           ],
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx),
-            child: const Text('Cancel'),
+            child: const Text('Cancelar'),
           ),
           OutlinedButton(
             onPressed: () => Navigator.pop(ctx, 'merge'),
-            child: const Text('Merge'),
+            child: const Text('Mesclar'),
           ),
           FilledButton(
             onPressed: () => Navigator.pop(ctx, 'replace'),
-            child: const Text('Replace all'),
+            child: const Text('Substituir tudo'),
           ),
         ],
       ),
@@ -147,7 +148,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
       notifier.mergeAll(preview.state);
     }
     setState(() => _loaded = false);
-    if (mounted) showMsg(context, 'Backup restored.');
+    if (mounted) showMsg(context, 'Backup restaurado.');
   }
 
   @override
@@ -160,7 +161,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
     return ListView(
       padding: const EdgeInsets.all(16),
       children: [
-        Text('Shop profile', style: Theme.of(context).textTheme.titleMedium),
+        Text('Dados da loja', style: Theme.of(context).textTheme.titleMedium),
         const SizedBox(height: 10),
         Card(
           child: Padding(
@@ -173,7 +174,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                       child: TextField(
                         controller: _shop,
                         decoration: const InputDecoration(
-                          labelText: 'Shop name',
+                          labelText: 'Nome da loja',
                         ),
                       ),
                     ),
@@ -182,7 +183,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                       child: TextField(
                         controller: _owner,
                         decoration: const InputDecoration(
-                          labelText: 'Owner name',
+                          labelText: 'Nome do dono',
                         ),
                       ),
                     ),
@@ -195,7 +196,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                       child: TextField(
                         controller: _phone,
                         decoration: const InputDecoration(
-                          labelText: 'Phone / WhatsApp',
+                          labelText: 'Telefone / WhatsApp',
                         ),
                       ),
                     ),
@@ -203,7 +204,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                     Expanded(
                       child: TextField(
                         controller: _address,
-                        decoration: const InputDecoration(labelText: 'Address'),
+                        decoration: const InputDecoration(labelText: 'Endereço'),
                       ),
                     ),
                   ],
@@ -215,7 +216,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                       child: TextField(
                         controller: _ntn,
                         decoration: const InputDecoration(
-                          labelText: 'NTN (optional)',
+                          labelText: 'CPF/CNPJ (opcional)',
                         ),
                       ),
                     ),
@@ -225,89 +226,22 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                         controller: _strn,
                         decoration: const InputDecoration(
                           labelText:
-                              'STRN (fills the sales tax invoice format)',
+                              'Chave Pix (opcional, vai na cobrança)',
                         ),
                       ),
                     ),
                   ],
                 ),
                 const SizedBox(height: 10),
-                Row(
-                  children: [
-                    Expanded(
-                      child: DropdownButtonFormField<String>(
-                        initialValue: p.currencyCode,
-                        decoration: const InputDecoration(
-                          labelText: 'Currency',
-                        ),
-                        items: const [
-                          DropdownMenuItem(
-                            value: 'PKR',
-                            child: Text('PKR - Pakistani Rupee'),
-                          ),
-                          DropdownMenuItem(
-                            value: 'USD',
-                            child: Text('USD - US Dollar'),
-                          ),
-                          DropdownMenuItem(
-                            value: 'AED',
-                            child: Text('AED - UAE Dirham'),
-                          ),
-                          DropdownMenuItem(
-                            value: 'EUR',
-                            child: Text('EUR - Euro'),
-                          ),
-                          DropdownMenuItem(
-                            value: 'GBP',
-                            child: Text('GBP - British Pound'),
-                          ),
-                        ],
-                        onChanged: (v) {
-                          if (v == null) return;
-                          ref
-                              .read(shopProvider.notifier)
-                              .updateProfile(p.copyWith(currencyCode: v));
-                        },
-                      ),
-                    ),
-                    const SizedBox(width: 10),
-                    Expanded(
-                      child: TextField(
-                        controller: _tax,
-                        keyboardType: const TextInputType.numberWithOptions(
-                          decimal: true,
-                        ),
-                        decoration: const InputDecoration(
-                          labelText:
-                              'Default GST % on bills (0 if prices include tax)',
-                        ),
-                      ),
-                    ),
-                    const SizedBox(width: 10),
-                    Expanded(
-                      child: DropdownButtonFormField<String>(
-                        initialValue: p.language,
-                        decoration: const InputDecoration(
-                          labelText: 'Interface language',
-                        ),
-                        items: const [
-                          DropdownMenuItem(value: 'en', child: Text('English')),
-                          DropdownMenuItem(
-                            value: 'ur',
-                            child: Text('Roman Urdu labels'),
-                          ),
-                        ],
-                        onChanged: (v) {
-                          if (v == null) return;
-                          ref
-                              .read(shopProvider.notifier)
-                              .updateProfile(
-                                _currentProfile(p.copyWith(language: v)),
-                              );
-                        },
-                      ),
-                    ),
-                  ],
+                TextField(
+                  controller: _tax,
+                  keyboardType: const TextInputType.numberWithOptions(
+                    decimal: true,
+                  ),
+                  decoration: const InputDecoration(
+                    labelText:
+                        'Taxa/imposto padrão % na venda (0 se o preço já inclui)',
+                  ),
                 ),
                 const SizedBox(height: 14),
                 Align(
@@ -317,16 +251,18 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                       ref
                           .read(shopProvider.notifier)
                           .updateProfile(_currentProfile(p));
-                      showMsg(context, 'Shop profile saved.');
+                      showMsg(context, 'Dados da loja salvos.');
                     },
                     icon: const Icon(Icons.save_outlined, size: 18),
-                    label: const Text('Save profile'),
+                    label: const Text('Salvar dados da loja'),
                   ),
                 ),
               ],
             ),
           ),
         ),
+        const SectionTitle('Apoiar o app ❤️'),
+        const ApoiarCard(),
         SectionTitle(s.backup),
         Card(
           child: Padding(
@@ -335,7 +271,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 const Text(
-                  'Your data lives only on this device/browser. The backup file is the whole dukaan - products, khata, bills, expenses - in one checksum-checked file. Export it weekly, keep it anywhere, restore it on any device.',
+                  'Seus dados ficam só neste aparelho. O arquivo de backup guarda a loja inteira — produtos, fiado, vendas e despesas — em um único arquivo conferido. Exporte toda semana, guarde onde quiser e restaure em qualquer aparelho.',
                 ),
                 const SizedBox(height: 12),
                 Wrap(
@@ -345,19 +281,19 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                     FilledButton.icon(
                       onPressed: _exportBackup,
                       icon: const Icon(Icons.download_outlined, size: 18),
-                      label: const Text('Export backup file'),
+                      label: const Text('Exportar arquivo de backup'),
                     ),
                     OutlinedButton.icon(
                       onPressed: _importBackup,
                       icon: const Icon(Icons.upload_outlined, size: 18),
-                      label: const Text('Upload / restore backup'),
+                      label: const Text('Enviar / restaurar backup'),
                     ),
                     OutlinedButton.icon(
                       onPressed: () async {
                         final ok = await confirmDialog(
                           context,
-                          'Load sample data?',
-                          'This replaces the current data in this browser with the Al-Madina Kiryana demo shop.',
+                          'Carregar dados de exemplo?',
+                          'Isso substitui os dados atuais pelos dados de exemplo de um mercadinho.',
                         );
                         if (ok) {
                           ref.read(shopProvider.notifier).loadSampleData();
@@ -373,16 +309,16 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
             ),
           ),
         ),
-        const SectionTitle('Danger zone'),
+        const SectionTitle('Zona de perigo'),
         Card(
           child: ListTile(
             leading: const Icon(
               Icons.delete_forever_outlined,
               color: AppTheme.danger,
             ),
-            title: const Text('Erase all data in this browser/app'),
+            title: const Text('Apagar todos os dados do app'),
             subtitle: const Text(
-              'Products, khata, bills and expenses are removed. Export a backup first if you might need them.',
+              'Produtos, fiado, vendas e despesas serão apagados. Exporte um backup antes, se puder precisar deles.',
             ),
             trailing: OutlinedButton(
               style: OutlinedButton.styleFrom(
@@ -392,22 +328,22 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
               onPressed: () async {
                 final ok = await confirmDialog(
                   context,
-                  'Erase everything?',
-                  'This cannot be undone from inside the app.',
+                  'Apagar tudo?',
+                  'Não dá para desfazer isso dentro do app.',
                 );
                 if (ok) {
                   ref.read(shopProvider.notifier).clearAll();
                   setState(() => _loaded = false);
                 }
               },
-              child: const Text('Erase'),
+              child: const Text('Apagar'),
             ),
           ),
         ),
         const SizedBox(height: 16),
-        const Text(
-          'DukaanERP is free and open source (MIT). No account, no server, no subscription. Built by Asad Ullah.',
-          style: TextStyle(color: AppTheme.muted, fontSize: 12.5),
+        Text(
+          'Caixa e Fiado é grátis e de código aberto (MIT), da Império Digital 👑. Sem conta, sem servidor, sem mensalidade. Base original: DukaanERP, de Asad Ullah (MIT).',
+          style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant, fontSize: 12.5),
         ),
         const SizedBox(height: 24),
       ],

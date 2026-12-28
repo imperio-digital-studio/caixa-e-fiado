@@ -7,7 +7,7 @@ import '../utils/format.dart';
 String normalisePhone(String raw) {
   var digits = raw.replaceAll(RegExp(r'[^0-9]'), '');
   if (digits.startsWith('00')) digits = digits.substring(2);
-  if (digits.startsWith('0')) digits = '92${digits.substring(1)}';
+  if (digits.length <= 11) digits = '55$digits'; // Brasil: DDD + numero
   return digits;
 }
 
@@ -22,8 +22,8 @@ Future<bool> openWhatsApp(String phone, String message) async {
 
 String billMessage(CompanyProfile profile, Invoice invoice) {
   final b = StringBuffer()
-    ..writeln('${profile.shopName} - Bill ${invoice.number}')
-    ..writeln('Date: ${dateFmt(invoice.date)}')
+    ..writeln('${profile.shopName} - Venda ${invoice.number}')
+    ..writeln('Data: ${dateFmt(invoice.date)}')
     ..writeln('--------------------------------');
   for (final l in invoice.lines) {
     b.writeln('${l.productName} x${qty(l.qty)} = ${money(profile, l.amount)}');
@@ -31,11 +31,11 @@ String billMessage(CompanyProfile profile, Invoice invoice) {
   b
     ..writeln('--------------------------------')
     ..writeln('Total: ${money(profile, invoice.total)}')
-    ..writeln('Paid: ${money(profile, invoice.paidAmount)}');
+    ..writeln('Pago: ${money(profile, invoice.paidAmount)}');
   if (invoice.balanceDue > 0.009) {
-    b.writeln('Balance (udhaar): ${money(profile, invoice.balanceDue)}');
+    b.writeln('Saldo (fiado): ${money(profile, invoice.balanceDue)}');
   }
-  b.writeln('Shukriya!');
+  b.writeln('Obrigado pela preferência!');
   return b.toString();
 }
 
@@ -46,13 +46,16 @@ String reminderMessage(
   DateTime? since,
 ) {
   final b = StringBuffer()
-    ..writeln('Assalam-o-Alaikum $partyName,')
+    ..writeln('Olá, $partyName! Tudo bem?')
     ..writeln(
-      'This is a reminder from ${profile.shopName}. Your outstanding khata balance is ${money(profile, balance)}.',
+      'Aqui é da ${profile.shopName}. Seu saldo no fiado está em ${money(profile, balance)}.',
     );
   if (since != null) {
-    b.writeln('This balance has been outstanding since ${dateFmt(since)}.');
+    b.writeln('Esse saldo está aberto desde ${dateFmt(since)}.');
   }
-  b.writeln('Please clear it at your convenience. Shukriya!');
+  if (profile.strn.isNotEmpty) {
+    b.writeln('Se preferir, pode pagar pelo Pix: ${profile.strn}');
+  }
+  b.writeln('Quando puder, passa aqui para acertar. Muito obrigado! 🙏');
   return b.toString();
 }

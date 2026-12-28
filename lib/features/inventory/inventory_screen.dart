@@ -27,7 +27,7 @@ class _InventoryScreenState extends ConsumerState<InventoryScreen> {
     if (saved != null) {
       ref.read(shopProvider.notifier).upsertProduct(saved);
       if (mounted) {
-        showMsg(context, '${saved.name} saved.');
+        showMsg(context, '${saved.name} salvo.');
       }
     }
   }
@@ -37,11 +37,11 @@ class _InventoryScreenState extends ConsumerState<InventoryScreen> {
     final delta = await showDialog<double>(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: Text('Adjust stock - ${p.name}'),
+        title: Text('Ajustar estoque - ${p.name}'),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Text('Current stock: ${qty(p.stock)} ${p.unit}'),
+            Text('Estoque atual: ${qty(p.stock)} ${p.unit}'),
             const SizedBox(height: 12),
             TextField(
               controller: controller,
@@ -51,7 +51,7 @@ class _InventoryScreenState extends ConsumerState<InventoryScreen> {
                 signed: true,
               ),
               decoration: const InputDecoration(
-                labelText: 'Add or remove (e.g. 10 or -2)',
+                labelText: 'Adicionar ou tirar (ex.: 10 ou -2)',
               ),
             ),
           ],
@@ -59,11 +59,11 @@ class _InventoryScreenState extends ConsumerState<InventoryScreen> {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx),
-            child: const Text('Cancel'),
+            child: const Text('Cancelar'),
           ),
           FilledButton(
             onPressed: () => Navigator.pop(ctx, parseAmount(controller.text)),
-            child: const Text('Apply'),
+            child: const Text('Aplicar'),
           ),
         ],
       ),
@@ -97,7 +97,7 @@ class _InventoryScreenState extends ConsumerState<InventoryScreen> {
               Expanded(
                 child: TextField(
                   decoration: const InputDecoration(
-                    hintText: 'Search name, SKU or category...',
+                    hintText: 'Buscar nome, código ou categoria...',
                     prefixIcon: Icon(Icons.search, size: 20),
                   ),
                   onChanged: (v) =>
@@ -120,7 +120,7 @@ class _InventoryScreenState extends ConsumerState<InventoryScreen> {
           ),
           const SizedBox(height: 8),
           Text(
-            '${products.length} products - stock value ${money(p, state.stockValueCost)}',
+            '${products.length} produtos — valor do estoque ${money(p, state.stockValueCost)}',
             style: Theme.of(context).textTheme.bodySmall,
           ),
           const SizedBox(height: 10),
@@ -128,9 +128,9 @@ class _InventoryScreenState extends ConsumerState<InventoryScreen> {
             child: products.isEmpty
                 ? EmptyState(
                     icon: Icons.inventory_2_outlined,
-                    title: 'Nothing here yet',
+                    title: 'Nada aqui ainda',
                     message:
-                        'Add your first product with its purchase price, sale price and opening stock.',
+                        'Cadastre o primeiro produto com preço de compra, preço de venda e estoque inicial.',
                   )
                 : Card(
                     child: SingleChildScrollView(
@@ -138,13 +138,13 @@ class _InventoryScreenState extends ConsumerState<InventoryScreen> {
                         scrollDirection: Axis.horizontal,
                         child: DataTable(
                           columns: const [
-                            DataColumn(label: Text('Product')),
-                            DataColumn(label: Text('Category')),
+                            DataColumn(label: Text('Produto')),
+                            DataColumn(label: Text('Categoria')),
                             DataColumn(label: Text('SKU')),
-                            DataColumn(label: Text('Buy'), numeric: true),
-                            DataColumn(label: Text('Sell'), numeric: true),
-                            DataColumn(label: Text('Stock'), numeric: true),
-                            DataColumn(label: Text('Actions')),
+                            DataColumn(label: Text('Comprar'), numeric: true),
+                            DataColumn(label: Text('Vender'), numeric: true),
+                            DataColumn(label: Text('Estoque'), numeric: true),
+                            DataColumn(label: Text('Ações')),
                           ],
                           rows: [
                             for (final prod in products)
@@ -171,7 +171,7 @@ class _InventoryScreenState extends ConsumerState<InventoryScreen> {
                                             ? AppTheme.danger
                                             : prod.isLowStock
                                             ? AppTheme.warning
-                                            : AppTheme.ink,
+                                            : Theme.of(context).colorScheme.onSurface,
                                       ),
                                     ),
                                   ),
@@ -184,7 +184,7 @@ class _InventoryScreenState extends ConsumerState<InventoryScreen> {
                                             Icons.tune,
                                             size: 18,
                                           ),
-                                          tooltip: 'Adjust stock',
+                                          tooltip: 'Ajustar estoque',
                                           onPressed: () => _adjust(prod),
                                         ),
                                         IconButton(
@@ -192,7 +192,7 @@ class _InventoryScreenState extends ConsumerState<InventoryScreen> {
                                             Icons.edit_outlined,
                                             size: 18,
                                           ),
-                                          tooltip: 'Edit',
+                                          tooltip: 'Editar',
                                           onPressed: () => _showForm(prod),
                                         ),
                                         IconButton(
@@ -201,12 +201,12 @@ class _InventoryScreenState extends ConsumerState<InventoryScreen> {
                                             size: 18,
                                             color: AppTheme.danger,
                                           ),
-                                          tooltip: 'Delete',
+                                          tooltip: 'Excluir',
                                           onPressed: () async {
                                             final ok = await confirmDialog(
                                               context,
-                                              'Delete product?',
-                                              'Delete ${prod.name}? Past bills keep their own copy of the name and price.',
+                                              'Excluir produto?',
+                                              'Excluir ${prod.name}? As vendas antigas mantêm o nome e o preço da época.',
                                             );
                                             if (ok && mounted) {
                                               ref
@@ -257,8 +257,8 @@ class _ProductFormState extends State<_ProductForm> {
     final e = widget.existing;
     _name = TextEditingController(text: e?.name ?? '');
     _sku = TextEditingController(text: e?.sku ?? '');
-    _category = TextEditingController(text: e?.category ?? 'General');
-    _unit = TextEditingController(text: e?.unit ?? 'pcs');
+    _category = TextEditingController(text: e?.category ?? 'Geral');
+    _unit = TextEditingController(text: e?.unit ?? 'un');
     _buy = TextEditingController(
       text: e == null ? '' : e.purchasePrice.toStringAsFixed(2),
     );
@@ -289,7 +289,7 @@ class _ProductFormState extends State<_ProductForm> {
   @override
   Widget build(BuildContext context) {
     return AlertDialog(
-      title: Text(widget.existing == null ? 'Add product' : 'Edit product'),
+      title: Text(widget.existing == null ? 'Novo produto' : 'Editar produto'),
       content: SizedBox(
         width: 440,
         child: Form(
@@ -301,7 +301,7 @@ class _ProductFormState extends State<_ProductForm> {
                 TextFormField(
                   controller: _name,
                   autofocus: true,
-                  decoration: const InputDecoration(labelText: 'Product name'),
+                  decoration: const InputDecoration(labelText: 'Nome do produto'),
                   validator: requiredText,
                 ),
                 const SizedBox(height: 10),
@@ -311,7 +311,7 @@ class _ProductFormState extends State<_ProductForm> {
                       child: TextFormField(
                         controller: _sku,
                         decoration: const InputDecoration(
-                          labelText: 'SKU / barcode',
+                          labelText: 'Código / código de barras',
                         ),
                       ),
                     ),
@@ -320,7 +320,7 @@ class _ProductFormState extends State<_ProductForm> {
                       child: TextFormField(
                         controller: _category,
                         decoration: const InputDecoration(
-                          labelText: 'Category',
+                          labelText: 'Categoria',
                         ),
                       ),
                     ),
@@ -329,7 +329,7 @@ class _ProductFormState extends State<_ProductForm> {
                       child: TextFormField(
                         controller: _unit,
                         decoration: const InputDecoration(
-                          labelText: 'Unit (pcs, kg, litre)',
+                          labelText: 'Unidade (un, kg, litro)',
                         ),
                       ),
                     ),
@@ -345,7 +345,7 @@ class _ProductFormState extends State<_ProductForm> {
                           decimal: true,
                         ),
                         decoration: const InputDecoration(
-                          labelText: 'Purchase price',
+                          labelText: 'Preço de compra',
                         ),
                       ),
                     ),
@@ -357,7 +357,7 @@ class _ProductFormState extends State<_ProductForm> {
                           decimal: true,
                         ),
                         decoration: const InputDecoration(
-                          labelText: 'Sale price',
+                          labelText: 'Preço de venda',
                         ),
                         validator: requiredText,
                       ),
@@ -374,7 +374,7 @@ class _ProductFormState extends State<_ProductForm> {
                           decimal: true,
                         ),
                         decoration: const InputDecoration(
-                          labelText: 'Current stock',
+                          labelText: 'Estoque atual',
                         ),
                       ),
                     ),
@@ -386,7 +386,7 @@ class _ProductFormState extends State<_ProductForm> {
                           decimal: true,
                         ),
                         decoration: const InputDecoration(
-                          labelText: 'Low stock alert at',
+                          labelText: 'Alertar estoque baixo em',
                         ),
                       ),
                     ),
@@ -400,7 +400,7 @@ class _ProductFormState extends State<_ProductForm> {
       actions: [
         TextButton(
           onPressed: () => Navigator.pop(context),
-          child: const Text('Cancel'),
+          child: const Text('Cancelar'),
         ),
         FilledButton(
           onPressed: () {
@@ -412,9 +412,9 @@ class _ProductFormState extends State<_ProductForm> {
                 name: _name.text.trim(),
                 sku: _sku.text.trim(),
                 category: _category.text.trim().isEmpty
-                    ? 'General'
+                    ? 'Geral'
                     : _category.text.trim(),
-                unit: _unit.text.trim().isEmpty ? 'pcs' : _unit.text.trim(),
+                unit: _unit.text.trim().isEmpty ? 'un' : _unit.text.trim(),
                 purchasePrice: parseAmount(_buy.text),
                 salePrice: parseAmount(_sell.text),
                 stock: parseAmount(_stock.text),
@@ -423,7 +423,7 @@ class _ProductFormState extends State<_ProductForm> {
               ),
             );
           },
-          child: const Text('Save product'),
+          child: const Text('Salvar produto'),
         ),
       ],
     );

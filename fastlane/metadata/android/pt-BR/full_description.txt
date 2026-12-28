@@ -1,0 +1,9 @@
+Caixa e Fiado é o aplicativo gratuito da Império Digital para mercadinhos, mercearias, bares e pequenos comércios que vendem fiado.
+
+Venda no balcão com pagamento dividido (dinheiro, Pix, cartão e fiado), caderneta de fiado digital sem limite de clientes, cobrança pelo WhatsApp com a sua chave Pix, estoque com alerta, caixa do dia, despesas, relatórios, recibo em PDF e backup em arquivo.
+
+Sem mensalidade, sem propaganda, sem conta e funcionando sem internet. Os dados ficam só no seu celular. Tema claro, escuro e automático, em português do Brasil e em real.
+
+Quem quiser pode apoiar o projeto com uma doação opcional — doar nunca trava nenhuma função.
+
+Código aberto (MIT). Base original: DukaanERP, de Asad Ullah (MIT); versão brasileira da Império Digital.

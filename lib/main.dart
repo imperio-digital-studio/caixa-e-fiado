@@ -9,24 +9,26 @@ import 'core/theme/app_theme.dart';
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Hive.initFlutter();
-  final box = await Hive.openBox<String>('dukaan_erp_box');
+  final box = await Hive.openBox<String>('caixa_e_fiado_box');
   runApp(
     ProviderScope(
       overrides: [shopBoxProvider.overrideWithValue(box)],
-      child: const DukaanApp(),
+      child: const CaixaEFiadoApp(),
     ),
   );
 }
 
-class DukaanApp extends StatelessWidget {
-  const DukaanApp({super.key});
+class CaixaEFiadoApp extends StatelessWidget {
+  const CaixaEFiadoApp({super.key});
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'DukaanERP',
+      title: 'Caixa e Fiado',
+      themeMode: ThemeMode.system,
       debugShowCheckedModeBanner: false,
       theme: AppTheme.light(),
+      darkTheme: AppTheme.dark(),
       home: const AppShell(),
     );
   }

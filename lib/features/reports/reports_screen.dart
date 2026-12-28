@@ -31,7 +31,7 @@ class ReportsScreen extends ConsumerWidget {
       ext: 'csv',
       mimeType: MimeType.csv,
     );
-    if (context.mounted) showMsg(context, '$name.csv downloaded.');
+    if (context.mounted) showMsg(context, '$name.csv baixado.');
   }
 
   @override
@@ -67,25 +67,25 @@ class ReportsScreen extends ConsumerWidget {
             final cols = c.maxWidth > 900 ? 4 : 2;
             final cards = [
               KpiCard(
-                label: 'Sales this month',
+                label: 'Vendas do mês',
                 value: money(p, monthSales),
                 icon: Icons.trending_up_outlined,
-                sub: '${monthInvoices.length} bills',
+                sub: '${monthInvoices.length} vendas',
               ),
               KpiCard(
-                label: 'Gross margin this month',
+                label: 'Margem bruta do mês',
                 value: money(p, monthMargin),
                 icon: Icons.savings_outlined,
-                sub: 'before expenses',
+                sub: 'antes das despesas',
               ),
               KpiCard(
-                label: 'Expenses this month',
+                label: 'Despesas do mês',
                 value: money(p, monthExpenses),
                 icon: Icons.outbox_outlined,
                 accent: AppTheme.danger,
               ),
               KpiCard(
-                label: 'Margin after expenses',
+                label: 'Margem depois das despesas',
                 value: money(p, monthMargin - monthExpenses),
                 icon: Icons.account_balance_outlined,
                 accent: monthMargin - monthExpenses >= 0
@@ -108,20 +108,20 @@ class ReportsScreen extends ConsumerWidget {
           },
         ),
         SectionTitle(
-          'Export data (CSV)',
+          'Exportar dados (CSV)',
           trailing: Wrap(
             spacing: 8,
             children: [
               OutlinedButton(
-                onPressed: () => _exportCsv(context, 'products', [
+                onPressed: () => _exportCsv(context, 'produtos', [
                   [
-                    'Name',
+                    'Nome',
                     'SKU',
-                    'Category',
-                    'Unit',
-                    'Purchase Price',
-                    'Sale Price',
-                    'Stock',
+                    'Categoria',
+                    'Unidade',
+                    'Preço de compra',
+                    'Preço de venda',
+                    'Estoque',
                   ],
                   for (final x in state.products)
                     [
@@ -134,26 +134,26 @@ class ReportsScreen extends ConsumerWidget {
                       x.stock,
                     ],
                 ]),
-                child: const Text('Products'),
+                child: const Text('Produtos'),
               ),
               OutlinedButton(
-                onPressed: () => _exportCsv(context, 'khata-balances', [
-                  ['Name', 'Type', 'Phone', 'Balance'],
+                onPressed: () => _exportCsv(context, 'saldos-fiado', [
+                  ['Nome', 'Tipo', 'Telefone', 'Saldo'],
                   for (final x in state.parties)
                     [x.name, x.type.name, x.phone, state.balanceOf(x.id)],
                 ]),
-                child: const Text('Khata balances'),
+                child: const Text('Saldos do fiado'),
               ),
               OutlinedButton(
                 onPressed: () => _exportCsv(context, 'sales', [
                   [
-                    'Invoice',
-                    'Date',
-                    'Customer',
+                    'Venda',
+                    'Data',
+                    'Cliente',
                     'Total',
-                    'Paid',
-                    'Balance',
-                    'Status',
+                    'Pago',
+                    'Saldo',
+                    'Situação',
                   ],
                   for (final x in state.invoices)
                     [
@@ -166,17 +166,17 @@ class ReportsScreen extends ConsumerWidget {
                       x.status,
                     ],
                 ]),
-                child: const Text('Sales'),
+                child: const Text('Vendas'),
               ),
             ],
           ),
         ),
-        const SectionTitle('All invoices'),
+        const SectionTitle('Todas as vendas'),
         Card(
           child: state.invoices.isEmpty
               ? const Padding(
                   padding: EdgeInsets.all(16),
-                  child: Text('No invoices yet.'),
+                  child: Text('Nenhuma venda ainda.'),
                 )
               : Column(
                   children: [
@@ -185,12 +185,12 @@ class ReportsScreen extends ConsumerWidget {
                   ],
                 ),
         ),
-        const SectionTitle('Udhaar aging'),
+        const SectionTitle('Tempo do fiado em aberto'),
         Card(
           child: dueCustomers.isEmpty
               ? const Padding(
                   padding: EdgeInsets.all(16),
-                  child: Text('Nobody owes the shop right now.'),
+                  child: Text('Ninguém está devendo para a loja agora.'),
                 )
               : Column(
                   children: [
@@ -202,10 +202,10 @@ class ReportsScreen extends ConsumerWidget {
                               ? 0
                               : daysBetween(since, DateTime.now());
                           final bucket = age <= 30
-                              ? '0-30 days'
+                              ? '0 a 30 dias'
                               : age <= 60
-                              ? '31-60 days'
-                              : '60+ days';
+                              ? '31 a 60 dias'
+                              : 'mais de 60 dias';
                           return ListTile(
                             dense: true,
                             title: Text(party.name),
@@ -248,7 +248,7 @@ class _InvoiceRow extends ConsumerWidget {
       dense: true,
       title: Text('${invoice.number} - ${invoice.partyName}'),
       subtitle: Text(
-        '${dateFmt(invoice.date)} - ${invoice.lines.length} items - ${invoice.paymentMethod}',
+        '${dateFmt(invoice.date)} - ${invoice.lines.length} itens — ${invoice.paymentMethod}',
       ),
       trailing: Row(
         mainAxisSize: MainAxisSize.min,
@@ -272,7 +272,7 @@ class _InvoiceRow extends ConsumerWidget {
           ),
           IconButton(
             icon: const Icon(Icons.picture_as_pdf_outlined, size: 19),
-            tooltip: 'Open PDF',
+            tooltip: 'Abrir PDF',
             onPressed: () async {
               final bytes = await buildInvoicePdf(p, invoice);
               await Printing.layoutPdf(onLayout: (_) async => bytes);
@@ -281,7 +281,7 @@ class _InvoiceRow extends ConsumerWidget {
           if (party != null && party.phone.isNotEmpty)
             IconButton(
               icon: const Icon(Icons.chat_outlined, size: 19),
-              tooltip: 'Send on WhatsApp',
+              tooltip: 'Enviar no WhatsApp',
               onPressed: () =>
                   openWhatsApp(party.phone, billMessage(p, invoice)),
             ),

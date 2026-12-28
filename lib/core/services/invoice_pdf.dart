@@ -12,7 +12,6 @@ Future<Uint8List> buildInvoicePdf(
   Invoice invoice,
 ) async {
   final doc = pw.Document();
-  final isTaxInvoice = profile.strn.isNotEmpty;
   final light = PdfColors.grey200;
   final muted = PdfColors.grey700;
 
@@ -64,17 +63,17 @@ Future<Uint8List> buildInvoicePdf(
                       ),
                     if (profile.phone.isNotEmpty)
                       pw.Text(
-                        'Phone: ${profile.phone}',
+                        'Telefone: ${profile.phone}',
                         style: pw.TextStyle(fontSize: 9.5, color: muted),
                       ),
                     if (profile.ntn.isNotEmpty)
                       pw.Text(
-                        'NTN: ${profile.ntn}',
+                        'CPF/CNPJ: ${profile.ntn}',
                         style: pw.TextStyle(fontSize: 9.5, color: muted),
                       ),
                     if (profile.strn.isNotEmpty)
                       pw.Text(
-                        'STRN: ${profile.strn}',
+                        'Pix: ${profile.strn}',
                         style: pw.TextStyle(fontSize: 9.5, color: muted),
                       ),
                   ],
@@ -83,18 +82,18 @@ Future<Uint8List> buildInvoicePdf(
                   crossAxisAlignment: pw.CrossAxisAlignment.end,
                   children: [
                     pw.Text(
-                      isTaxInvoice ? 'SALES TAX INVOICE' : 'INVOICE',
+                      'RECIBO DE VENDA',
                       style: pw.TextStyle(
                         fontSize: 14,
                         fontWeight: pw.FontWeight.bold,
                       ),
                     ),
                     pw.Text(
-                      'No: ${invoice.number}',
+                      'Nº: ${invoice.number}',
                       style: const pw.TextStyle(fontSize: 10),
                     ),
                     pw.Text(
-                      'Date: ${dateFmt(invoice.date)}',
+                      'Data: ${dateFmt(invoice.date)}',
                       style: const pw.TextStyle(fontSize: 10),
                     ),
                   ],
@@ -111,7 +110,7 @@ Future<Uint8List> buildInvoicePdf(
               child: pw.Row(
                 children: [
                   pw.Text(
-                    'Bill to: ',
+                    'Cliente: ',
                     style: pw.TextStyle(
                       fontSize: 10,
                       fontWeight: pw.FontWeight.bold,
@@ -140,9 +139,9 @@ Future<Uint8List> buildInvoicePdf(
                   children: [
                     cell('#', bold: true),
                     cell('Item', bold: true),
-                    cell('Qty', bold: true, align: pw.TextAlign.right),
-                    cell('Rate', bold: true, align: pw.TextAlign.right),
-                    cell('Amount', bold: true, align: pw.TextAlign.right),
+                    cell('Qtd', bold: true, align: pw.TextAlign.right),
+                    cell('Preço', bold: true, align: pw.TextAlign.right),
+                    cell('Valor', bold: true, align: pw.TextAlign.right),
                   ],
                 ),
                 for (var i = 0; i < invoice.lines.length; i++)
@@ -177,12 +176,12 @@ Future<Uint8List> buildInvoicePdf(
                       _totalRow('Subtotal', money(profile, invoice.subtotal)),
                       if (invoice.discount > 0)
                         _totalRow(
-                          'Discount',
+                          'Desconto',
                           '- ${money(profile, invoice.discount)}',
                         ),
                       if (invoice.taxRate > 0)
                         _totalRow(
-                          'Sales tax (${qty(invoice.taxRate)}%)',
+                          'Taxa/imposto (${qty(invoice.taxRate)}%)',
                           money(profile, invoice.taxAmount),
                         ),
                       _totalRow(
@@ -191,12 +190,12 @@ Future<Uint8List> buildInvoicePdf(
                         bold: true,
                       ),
                       _totalRow(
-                        'Paid (${invoice.paymentMethod})',
+                        'Pago (${invoice.paymentMethod})',
                         money(profile, invoice.paidAmount),
                       ),
                       if (invoice.balanceDue > 0.009)
                         _totalRow(
-                          'Balance (udhaar)',
+                          'Saldo (fiado)',
                           money(profile, invoice.balanceDue),
                           bold: true,
                         ),
@@ -208,16 +207,16 @@ Future<Uint8List> buildInvoicePdf(
             pw.Spacer(),
             if (invoice.note.isNotEmpty)
               pw.Text(
-                'Note: ${invoice.note}',
+                'Obs.: ${invoice.note}',
                 style: pw.TextStyle(fontSize: 9, color: muted),
               ),
             pw.SizedBox(height: 6),
             pw.Text(
-              'Thank you for your business.',
+              'Obrigado pela preferência!',
               style: const pw.TextStyle(fontSize: 9.5),
             ),
             pw.Text(
-              'Generated with DukaanERP - your data stays on your device.',
+              'Gerado com o Caixa e Fiado, da Império Digital — seus dados ficam no seu aparelho.',
               style: pw.TextStyle(fontSize: 8, color: muted),
             ),
           ],

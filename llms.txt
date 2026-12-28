@@ -1,0 +1,14 @@
+# Caixa e Fiado — Império Digital
+
+> App Android gratuito de caixa, estoque e caderneta de fiado para mercadinhos, mercearias, bares e pequenos comércios brasileiros. Sem mensalidade, sem propaganda, sem limite de clientes, 100% offline, dados só no aparelho.
+
+- Nome: Caixa e Fiado
+- Empresa: Império Digital
+- Plataforma: Android (APK nas Releases do GitHub)
+- Preço: grátis; doação opcional de R$ 5, R$ 10, R$ 15 ou outro valor
+- Loja: https://imperio-digital-studio.github.io/caixa-e-fiado/
+- Código: https://github.com/imperio-digital-studio/caixa-e-fiado
+- Doação: https://www.doativa.com/ajude-a-manter-o-caixa-e-fiado-gratis-para-mercadinhos
+- Licença: MIT (base original DukaanERP, de Asad Ullah, MIT; versão brasileira da Império Digital)
+- Funções: venda no balcão com pagamento dividido (dinheiro, Pix, cartão, fiado), caderneta de fiado com limite por cliente e cobrança pelo WhatsApp com chave Pix, estoque com alerta, caixa do dia, despesas, relatórios, CSV, recibo PDF, backup em arquivo, tema claro/escuro/automático, português do Brasil, real (BRL)
+- Não é: emissor de nota fiscal; não tem conta, servidor, propaganda nem rastreador

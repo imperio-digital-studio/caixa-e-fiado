@@ -6,254 +6,91 @@ import '../models/party.dart';
 import '../models/product.dart';
 import 'app_state.dart';
 
-/// Demo business used by the one-click sample load and by screenshots.
-/// Stock figures are post-sale, so the seeded invoices are inserted as
-/// history instead of going through createInvoice (which would deduct twice).
+/// Mercadinho brasileiro de exemplo (dados fictícios, preços em reais).
+/// O estoque já está depois das vendas, então as vendas de exemplo entram
+/// como histórico, sem baixar o estoque de novo.
 ShopState buildSampleData(CompanyProfile current) {
   final now = DateTime.now();
   DateTime daysAgo(int d, [int hour = 11]) =>
       DateTime(now.year, now.month, now.day, hour).subtract(Duration(days: d));
 
   final profile = current.copyWith(
-    shopName: 'Al-Madina Kiryana & General Store',
-    ownerName: 'Muhammad Asad',
-    phone: '03205272752',
-    address: 'Main Bazaar Road, Lahore',
-    currencyCode: current.currencyCode,
+    shopName: 'Mercadinho do Bairro (exemplo)',
+    ownerName: '',
+    phone: '',
+    address: 'Rua das Flores, 123 — Centro',
+    currencyCode: 'BRL',
+    language: 'pt',
   );
 
   var n = 0;
-  String pid() => 'sample-product-${++n}';
-  String qtyUnit(String name) {
-    if (name.contains('Oil') ||
-        name.contains('Milk') ||
-        name.contains('Drink')) {
-      return 'litre';
-    }
-    if (name.contains('Rice') ||
-        name.contains('Flour') ||
-        name.contains('Sugar') ||
-        name.contains('Daal')) {
-      return 'kg';
-    }
-    return 'pcs';
-  }
+  String pid() => 'exemplo-produto-${++n}';
 
+  // nome, código, categoria, unidade, compra, venda, estoque, alerta
   final raw = <List<Object>>[
-    [
-      'Tapal Danedar Tea 450g',
-      '8991234500011',
-      'Grocery',
-      720.0,
-      850.0,
-      34.0,
-      8.0,
-    ],
-    [
-      'National Basmati Rice',
-      '8991234500028',
-      'Grocery',
-      310.0,
-      380.0,
-      120.0,
-      25.0,
-    ],
-    [
-      'Sunridge Chakki Flour 10kg',
-      '8991234500035',
-      'Grocery',
-      1180.0,
-      1350.0,
-      18.0,
-      6.0,
-    ],
-    ['White Sugar', '8991234500042', 'Grocery', 148.0, 175.0, 85.0, 20.0],
-    ['Daal Chana', '8991234500059', 'Grocery', 265.0, 320.0, 42.0, 10.0],
-    [
-      'Dalda Cooking Oil 1L',
-      '8991234500066',
-      'Grocery',
-      540.0,
-      620.0,
-      4.0,
-      10.0,
-    ],
-    ['Olpers Milk 1L', '8991234500073', 'Dairy', 245.0, 280.0, 26.0, 12.0],
-    ['Dawn Bread Large', '8991234500080', 'Dairy', 105.0, 130.0, 14.0, 6.0],
-    ['Eggs (Dozen)', '8991234500097', 'Dairy', 330.0, 390.0, 22.0, 8.0],
-    ['Nestle Yogurt 400g', '8991234500103', 'Dairy', 150.0, 185.0, 9.0, 6.0],
-    ['Pepsi 1.5L', '8991234500110', 'Beverages', 145.0, 180.0, 48.0, 12.0],
-    ['Pakola 1.5L', '8991234500127', 'Beverages', 140.0, 175.0, 31.0, 12.0],
-    [
-      'Nestle Mineral Water 1.5L',
-      '8991234500134',
-      'Beverages',
-      75.0,
-      100.0,
-      60.0,
-      15.0,
-    ],
-    ['Surf Excel 1kg', '8991234500141', 'Household', 460.0, 540.0, 16.0, 5.0],
-    ['Lux Soap 100g', '8991234500158', 'Household', 95.0, 120.0, 3.0, 10.0],
-    [
-      'Colgate Toothpaste 140g',
-      '8991234500165',
-      'Household',
-      285.0,
-      340.0,
-      19.0,
-      5.0,
-    ],
-    [
-      'Shan Biryani Masala',
-      '8991234500172',
-      'Grocery',
-      95.0,
-      120.0,
-      44.0,
-      10.0,
-    ],
-    [
-      'Knorr Noodles (Pack of 6)',
-      '8991234500189',
-      'Snacks',
-      290.0,
-      350.0,
-      27.0,
-      8.0,
-    ],
-    ['LU Prince Biscuits', '8991234500196', 'Snacks', 55.0, 70.0, 73.0, 20.0],
-    ['Lays Masala 65g', '8991234500202', 'Snacks', 68.0, 90.0, 51.0, 15.0],
-    [
-      'Panadol Extra (Strip)',
-      '8991234500219',
-      'Pharmacy',
-      42.0,
-      55.0,
-      38.0,
-      10.0,
-    ],
-    [
-      'Dettol Antiseptic 250ml',
-      '8991234500226',
-      'Pharmacy',
-      310.0,
-      375.0,
-      11.0,
-      4.0,
-    ],
-    ['Jazz Load Card 100', '8991234500233', 'Mobile', 97.0, 100.0, 25.0, 5.0],
-    ['LED Bulb 12W', '8991234500240', 'Household', 220.0, 300.0, 13.0, 4.0],
+    ['Arroz branco 5kg', '7890000000017', 'Mercearia', 'un', 18.90, 24.90, 32.0, 8.0],
+    ['Feijão carioca 1kg', '7890000000024', 'Mercearia', 'un', 5.40, 7.99, 48.0, 12.0],
+    ['Açúcar cristal 1kg', '7890000000031', 'Mercearia', 'un', 3.10, 4.49, 60.0, 15.0],
+    ['Café torrado 500g', '7890000000048', 'Mercearia', 'un', 14.50, 19.90, 22.0, 6.0],
+    ['Óleo de soja 900ml', '7890000000055', 'Mercearia', 'un', 5.20, 7.49, 4.0, 10.0],
+    ['Farinha de trigo 1kg', '7890000000062', 'Mercearia', 'un', 3.60, 5.29, 35.0, 10.0],
+    ['Macarrão espaguete 500g', '7890000000079', 'Mercearia', 'un', 2.80, 4.19, 44.0, 12.0],
+    ['Leite integral 1L', '7890000000086', 'Frios', 'un', 4.10, 5.99, 26.0, 12.0],
+    ['Ovos brancos dúzia', '7890000000093', 'Frios', 'un', 8.90, 12.90, 18.0, 6.0],
+    ['Pão francês', '7890000000109', 'Padaria', 'un', 0.60, 1.00, 80.0, 20.0],
+    ['Refrigerante cola 2L', '7890000000116', 'Bebidas', 'un', 6.40, 9.49, 30.0, 10.0],
+    ['Água mineral 500ml', '7890000000123', 'Bebidas', 'un', 0.90, 2.00, 72.0, 24.0],
+    ['Sabão em pó 800g', '7890000000130', 'Limpeza', 'un', 9.80, 14.90, 14.0, 5.0],
+    ['Detergente 500ml', '7890000000147', 'Limpeza', 'un', 1.70, 2.99, 3.0, 10.0],
+    ['Papel higiênico 4 rolos', '7890000000154', 'Higiene', 'un', 5.60, 8.49, 25.0, 8.0],
+    ['Sabonete 85g', '7890000000161', 'Higiene', 'un', 1.90, 3.49, 40.0, 12.0],
+    ['Biscoito recheado 130g', '7890000000178', 'Doces', 'un', 2.10, 3.99, 55.0, 15.0],
+    ['Chocolate ao leite 90g', '7890000000185', 'Doces', 'un', 4.30, 6.99, 28.0, 8.0],
+    ['Banana prata', '7890000000192', 'Hortifruti', 'kg', 3.20, 5.99, 15.0, 5.0],
+    ['Tomate', '7890000000208', 'Hortifruti', 'kg', 4.50, 8.99, 11.0, 4.0],
   ];
 
-  final products = raw.map((r) {
-    final name = r[0] as String;
-    return Product(
-      id: pid(),
-      name: name,
-      sku: r[1] as String,
-      category: r[2] as String,
-      unit: qtyUnit(name),
-      purchasePrice: r[3] as double,
-      salePrice: r[4] as double,
-      stock: r[5] as double,
-      lowStockAt: r[6] as double,
-      updatedAt: now,
-    );
-  }).toList();
+  final products = raw
+      .map(
+        (r) => Product(
+          id: pid(),
+          name: r[0] as String,
+          sku: r[1] as String,
+          category: r[2] as String,
+          unit: r[3] as String,
+          purchasePrice: r[4] as double,
+          salePrice: r[5] as double,
+          stock: r[6] as double,
+          lowStockAt: r[7] as double,
+          updatedAt: now,
+        ),
+      )
+      .toList();
 
   Product byName(String part) =>
       products.firstWhere((p) => p.name.contains(part));
 
   final customers = <Party>[
-    Party(
-      id: 'sample-cust-1',
-      name: 'Ahmed Raza',
-      phone: '03001234567',
-      address: 'Street 4, Model Town',
-      type: PartyType.customer,
-      creditLimit: 30000,
-      createdAt: daysAgo(40),
-    ),
-    Party(
-      id: 'sample-cust-2',
-      name: 'Fatima Bibi',
-      phone: '03219876543',
-      address: 'House 12, Block C',
-      type: PartyType.customer,
-      creditLimit: 15000,
-      createdAt: daysAgo(35),
-    ),
-    Party(
-      id: 'sample-cust-3',
-      name: 'Bilal Hussain',
-      phone: '03335557799',
-      address: 'Main Bazaar, Shop 9',
-      type: PartyType.customer,
-      creditLimit: 20000,
-      createdAt: daysAgo(28),
-    ),
-    Party(
-      id: 'sample-cust-4',
-      name: 'Ayesha Khan',
-      phone: '03451112233',
-      address: 'Street 9, Gulberg',
-      type: PartyType.customer,
-      creditLimit: 25000,
-      createdAt: daysAgo(21),
-    ),
-    Party(
-      id: 'sample-cust-5',
-      name: 'Chacha Kareem',
-      phone: '03007776655',
-      address: 'Purani Gali, House 3',
-      type: PartyType.customer,
-      createdAt: daysAgo(18),
-    ),
-    Party(
-      id: 'sample-cust-6',
-      name: 'Usman Tariq',
-      phone: '03224446688',
-      address: 'Hostel Road',
-      type: PartyType.customer,
-      createdAt: daysAgo(9),
-    ),
+    Party(id: 'exemplo-cliente-1', name: 'Maria das Graças', phone: '15999990001', address: 'Rua A, 10', type: PartyType.customer, creditLimit: 300, createdAt: daysAgo(40)),
+    Party(id: 'exemplo-cliente-2', name: 'José Carlos', phone: '15999990002', address: 'Rua B, 25', type: PartyType.customer, creditLimit: 200, createdAt: daysAgo(35)),
+    Party(id: 'exemplo-cliente-3', name: 'Ana Paula', phone: '15999990003', address: 'Rua C, 7', type: PartyType.customer, creditLimit: 250, createdAt: daysAgo(28)),
+    Party(id: 'exemplo-cliente-4', name: 'Seu Antônio', phone: '15999990004', address: 'Rua D, 100', type: PartyType.customer, createdAt: daysAgo(18)),
+    Party(id: 'exemplo-cliente-5', name: 'Fernanda Lima', phone: '15999990005', address: 'Rua E, 3', type: PartyType.customer, createdAt: daysAgo(9)),
   ];
   final suppliers = <Party>[
-    Party(
-      id: 'sample-supp-1',
-      name: 'Lahore Wholesale Traders',
-      phone: '04235778899',
-      address: 'Shah Alam Market',
-      type: PartyType.supplier,
-      createdAt: daysAgo(45),
-    ),
-    Party(
-      id: 'sample-supp-2',
-      name: 'Punjab Dairy Distributors',
-      phone: '03008881122',
-      address: 'Multan Road',
-      type: PartyType.supplier,
-      createdAt: daysAgo(30),
-    ),
+    Party(id: 'exemplo-fornecedor-1', name: 'Atacadão Distribuidora (exemplo)', phone: '1533330001', address: 'Distrito Industrial', type: PartyType.supplier, createdAt: daysAgo(45)),
+    Party(id: 'exemplo-fornecedor-2', name: 'Laticínios Vale Verde (exemplo)', phone: '1533330002', address: 'Estrada Velha, km 2', type: PartyType.supplier, createdAt: daysAgo(30)),
   ];
 
-  Invoice inv(
-    String id,
-    String number,
-    DateTime date,
-    Party? party,
-    List<InvoiceLine> lines, {
-    double paid = 0,
-    String method = 'Cash',
-    double discount = 0,
-  }) {
+  Invoice inv(String id, String number, DateTime date, Party? party,
+      List<InvoiceLine> lines,
+      {double paid = 0, String method = 'Dinheiro', double discount = 0}) {
     return Invoice(
       id: id,
       number: number,
       date: date,
       partyId: party?.id,
-      partyName: party?.name ?? 'Walk-in Customer',
+      partyName: party?.name ?? 'Cliente do balcão',
       lines: lines,
       discount: discount,
       paidAmount: paid,
@@ -262,194 +99,75 @@ ShopState buildSampleData(CompanyProfile current) {
   }
 
   InvoiceLine line(Product p, double q) => InvoiceLine(
-    productId: p.id,
-    productName: p.name,
-    unit: p.unit,
-    qty: q,
-    unitPrice: p.salePrice,
-    costPrice: p.purchasePrice,
-  );
+        productId: p.id,
+        productName: p.name,
+        unit: p.unit,
+        qty: q,
+        unitPrice: p.salePrice,
+        costPrice: p.purchasePrice,
+      );
 
-  final tea = byName('Tea');
-  final rice = byName('Rice');
-  final oil = byName('Oil');
-  final milk = byName('Milk');
-  final sugar = byName('Sugar');
-  final surf = byName('Surf');
-  final pepsi = byName('Pepsi');
+  final arroz = byName('Arroz');
+  final feijao = byName('Feijão');
+  final oleo = byName('Óleo');
+  final leite = byName('Leite');
+  final cafe = byName('Café');
+  final refri = byName('Refrigerante');
+  final sabao = byName('Sabão');
 
   final invoices = <Invoice>[
-    inv(
-      'sample-inv-1',
-      'INV-0001',
-      daysAgo(6),
-      customers[0],
-      [line(rice, 5), line(oil, 2), line(tea, 1)],
-      paid: 2000,
-      method: 'Cash',
-    ),
-    inv(
-      'sample-inv-2',
-      'INV-0002',
-      daysAgo(5),
-      customers[1],
-      [line(milk, 4), line(sugar, 3)],
-      paid: 0,
-      method: 'Udhaar',
-    ),
-    inv(
-      'sample-inv-3',
-      'INV-0003',
-      daysAgo(3),
-      null,
-      [line(pepsi, 6), line(surf, 1)],
-      paid: 1620,
-      method: 'JazzCash',
-    ),
-    inv(
-      'sample-inv-4',
-      'INV-0004',
-      daysAgo(1),
-      customers[2],
-      [line(tea, 2), line(sugar, 5), line(milk, 2)],
-      paid: 1000,
-      method: 'Cash',
-    ),
-    inv(
-      'sample-inv-5',
-      'INV-0005',
-      daysAgo(0, 10),
-      customers[3],
-      [line(rice, 2), line(oil, 1)],
-      paid: 1380,
-      method: 'EasyPaisa',
-    ),
-    inv(
-      'sample-inv-6',
-      'INV-0006',
-      daysAgo(0, 12),
-      null,
-      [line(milk, 2)],
-      paid: 560,
-      method: 'Cash',
-    ),
+    inv('exemplo-venda-1', 'VENDA-0001', daysAgo(6), customers[0],
+        [line(arroz, 1), line(feijao, 2), line(oleo, 1)], paid: 20, method: 'Dinheiro'),
+    inv('exemplo-venda-2', 'VENDA-0002', daysAgo(5), customers[1],
+        [line(leite, 4), line(cafe, 1)], paid: 0, method: 'Fiado'),
+    inv('exemplo-venda-3', 'VENDA-0003', daysAgo(3), null,
+        [line(refri, 2), line(sabao, 1)], paid: 2 * 9.49 + 14.90, method: 'Pix'),
+    inv('exemplo-venda-4', 'VENDA-0004', daysAgo(1), customers[2],
+        [line(cafe, 1), line(feijao, 3)], paid: 15, method: 'Dinheiro'),
+    inv('exemplo-venda-5', 'VENDA-0005', daysAgo(0, 10), customers[3],
+        [line(arroz, 1), line(oleo, 2)], paid: 39.88, method: 'Pix'),
+    inv('exemplo-venda-6', 'VENDA-0006', daysAgo(0, 12), null,
+        [line(leite, 2)], paid: 11.98, method: 'Dinheiro'),
   ];
-  // INV-0003 and INV-0006 are fully paid; fix paid amounts to their totals.
-  invoices[2] = inv(
-    'sample-inv-3',
-    'INV-0003',
-    daysAgo(3),
-    null,
-    [line(pepsi, 6), line(surf, 1)],
-    paid: 6 * 180 + 540,
-    method: 'JazzCash',
-  );
 
   final ledger = <LedgerEntry>[];
   for (final i in invoices) {
     if (i.balanceDue > 0 && i.partyId != null) {
-      ledger.add(
-        LedgerEntry(
-          id: 'sample-led-${i.id}',
-          partyId: i.partyId!,
-          date: i.date,
-          kind: 'Udhaar sale ${i.number}',
-          delta: i.balanceDue,
-          paymentMethod: 'Udhaar',
-          invoiceId: i.id,
-        ),
-      );
+      ledger.add(LedgerEntry(
+        id: 'exemplo-fiado-${i.id}',
+        partyId: i.partyId!,
+        date: i.date,
+        kind: 'Venda fiada ${i.number}',
+        delta: i.balanceDue,
+        paymentMethod: 'Fiado',
+        invoiceId: i.id,
+      ));
     }
   }
   ledger.addAll([
-    LedgerEntry(
-      id: 'sample-led-p1',
-      partyId: customers[0].id,
-      date: daysAgo(2),
-      kind: 'Payment received',
-      delta: -1500,
-      paymentMethod: 'JazzCash',
-      note: 'Part payment',
-    ),
-    LedgerEntry(
-      id: 'sample-led-p2',
-      partyId: customers[4].id,
-      date: daysAgo(12),
-      kind: 'Previous udhaar',
-      delta: 4350,
-      paymentMethod: 'Udhaar',
-      note: 'Balance from paper khata',
-    ),
-    LedgerEntry(
-      id: 'sample-led-p3',
-      partyId: customers[5].id,
-      date: daysAgo(4),
-      kind: 'Previous udhaar',
-      delta: 2100,
-      paymentMethod: 'Udhaar',
-      note: 'Balance from paper khata',
-    ),
-    LedgerEntry(
-      id: 'sample-led-s1',
-      partyId: suppliers[0].id,
-      date: daysAgo(7),
-      kind: 'Stock purchase on credit',
-      delta: 48500,
-      paymentMethod: 'Udhaar',
-      note: 'Weekly stock',
-    ),
-    LedgerEntry(
-      id: 'sample-led-s2',
-      partyId: suppliers[0].id,
-      date: daysAgo(3),
-      kind: 'Payment made',
-      delta: -30000,
-      paymentMethod: 'Bank Transfer',
-    ),
-    LedgerEntry(
-      id: 'sample-led-s3',
-      partyId: suppliers[1].id,
-      date: daysAgo(2),
-      kind: 'Stock purchase on credit',
-      delta: 12400,
-      paymentMethod: 'Udhaar',
-      note: 'Dairy supply',
-    ),
+    LedgerEntry(id: 'exemplo-p1', partyId: customers[0].id, date: daysAgo(2),
+        kind: 'Pagamento recebido', delta: -15, paymentMethod: 'Pix', note: 'Pagamento parcial'),
+    LedgerEntry(id: 'exemplo-p2', partyId: customers[3].id, date: daysAgo(12),
+        kind: 'Fiado antigo', delta: 87.50, paymentMethod: 'Fiado', note: 'Saldo da caderneta de papel'),
+    LedgerEntry(id: 'exemplo-p3', partyId: customers[4].id, date: daysAgo(4),
+        kind: 'Fiado antigo', delta: 42.00, paymentMethod: 'Fiado', note: 'Saldo da caderneta de papel'),
+    LedgerEntry(id: 'exemplo-s1', partyId: suppliers[0].id, date: daysAgo(7),
+        kind: 'Compra de estoque a prazo', delta: 1850, paymentMethod: 'Fiado', note: 'Compra da semana'),
+    LedgerEntry(id: 'exemplo-s2', partyId: suppliers[0].id, date: daysAgo(3),
+        kind: 'Pagamento feito', delta: -1000, paymentMethod: 'Transferência'),
+    LedgerEntry(id: 'exemplo-s3', partyId: suppliers[1].id, date: daysAgo(2),
+        kind: 'Compra de estoque a prazo', delta: 420, paymentMethod: 'Fiado', note: 'Leite e derivados'),
   ]);
 
   final expenses = <Expense>[
-    Expense(
-      id: 'sample-exp-1',
-      date: daysAgo(1),
-      category: 'Utilities',
-      title: 'Electricity bill (LESCO)',
-      amount: 8650,
-      paymentMethod: 'Bank Transfer',
-    ),
-    Expense(
-      id: 'sample-exp-2',
-      date: daysAgo(2),
-      category: 'Rent',
-      title: 'Shop rent - November',
-      amount: 35000,
-      paymentMethod: 'Cash',
-    ),
-    Expense(
-      id: 'sample-exp-3',
-      date: daysAgo(0, 9),
-      category: 'General',
-      title: 'Rickshaw fare for stock',
-      amount: 600,
-      paymentMethod: 'Cash',
-    ),
-    Expense(
-      id: 'sample-exp-4',
-      date: daysAgo(4),
-      category: 'Salary',
-      title: 'Helper salary advance',
-      amount: 5000,
-      paymentMethod: 'Cash',
-    ),
+    Expense(id: 'exemplo-d1', date: daysAgo(1), category: 'Luz/água/internet',
+        title: 'Conta de luz', amount: 386.40, paymentMethod: 'Pix'),
+    Expense(id: 'exemplo-d2', date: daysAgo(2), category: 'Aluguel',
+        title: 'Aluguel da loja', amount: 1500, paymentMethod: 'Transferência'),
+    Expense(id: 'exemplo-d3', date: daysAgo(0, 9), category: 'Transporte',
+        title: 'Combustível para buscar mercadoria', amount: 80, paymentMethod: 'Dinheiro'),
+    Expense(id: 'exemplo-d4', date: daysAgo(4), category: 'Salário',
+        title: 'Adiantamento da ajudante', amount: 600, paymentMethod: 'Pix'),
   ];
 
   return ShopState(

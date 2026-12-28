@@ -114,7 +114,7 @@ class ShopState {
         ..sort((a, b) => a.stock.compareTo(b.stock));
 
   Map<String, dynamic> toJson() => {
-    'products': products.map((e) => e.toJson()).toList(),
+    'produtos': products.map((e) => e.toJson()).toList(),
     'parties': parties.map((e) => e.toJson()).toList(),
     'invoices': invoices.map((e) => e.toJson()).toList(),
     'ledger': ledger.map((e) => e.toJson()).toList(),
@@ -124,7 +124,7 @@ class ShopState {
   };
 
   factory ShopState.fromJson(Map<String, dynamic> j) => ShopState(
-    products: ((j['products'] as List?) ?? [])
+    products: ((j['produtos'] as List?) ?? [])
         .map((e) => Product.fromJson(e as Map<String, dynamic>))
         .toList(),
     parties: ((j['parties'] as List?) ?? [])
@@ -242,8 +242,8 @@ class ShopNotifier extends StateNotifier<ShopState> {
         partyId: party.id,
         date: date ?? DateTime.now(),
         kind: party.type == PartyType.customer
-            ? 'Payment received'
-            : 'Payment made',
+            ? 'Pagamento recebido'
+            : 'Pagamento feito',
         delta: -round2(amount),
         paymentMethod: method,
         note: note,
@@ -263,10 +263,10 @@ class ShopNotifier extends StateNotifier<ShopState> {
     final seq = state.invoiceSeq + 1;
     final invoice = Invoice(
       id: newId(),
-      number: 'INV-${seq.toString().padLeft(4, '0')}',
+      number: 'VENDA-${seq.toString().padLeft(4, '0')}',
       date: DateTime.now(),
       partyId: party?.id,
-      partyName: party?.name ?? 'Walk-in Customer',
+      partyName: party?.name ?? 'Cliente do balcão',
       lines: lines,
       discount: round2(discount),
       taxRate: taxRate,
@@ -294,9 +294,9 @@ class ShopNotifier extends StateNotifier<ShopState> {
           id: newId(),
           partyId: party.id,
           date: invoice.date,
-          kind: 'Udhaar sale ${invoice.number}',
+          kind: 'Venda fiada ${invoice.number}',
           delta: round2(due),
-          paymentMethod: 'Udhaar',
+          paymentMethod: 'Fiado',
           invoiceId: invoice.id,
         ),
       );

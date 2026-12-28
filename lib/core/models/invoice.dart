@@ -9,7 +9,7 @@ class InvoiceLine {
   const InvoiceLine({
     required this.productId,
     required this.productName,
-    this.unit = 'pcs',
+    this.unit = 'un',
     required this.qty,
     required this.unitPrice,
     this.costPrice = 0,
@@ -30,7 +30,7 @@ class InvoiceLine {
   factory InvoiceLine.fromJson(Map<String, dynamic> j) => InvoiceLine(
     productId: j['productId'] as String? ?? '',
     productName: j['productName'] as String? ?? '',
-    unit: j['unit'] as String? ?? 'pcs',
+    unit: j['unit'] as String? ?? 'un',
     qty: (j['qty'] as num? ?? 0).toDouble(),
     unitPrice: (j['unitPrice'] as num? ?? 0).toDouble(),
     costPrice: (j['costPrice'] as num? ?? 0).toDouble(),
@@ -55,12 +55,12 @@ class Invoice {
     required this.number,
     required this.date,
     this.partyId,
-    this.partyName = 'Walk-in Customer',
+    this.partyName = 'Cliente do balcão',
     required this.lines,
     this.discount = 0,
     this.taxRate = 0,
     this.paidAmount = 0,
-    this.paymentMethod = 'Cash',
+    this.paymentMethod = 'Dinheiro',
     this.note = '',
   });
 
@@ -74,7 +74,7 @@ class Invoice {
 
   bool get isPaid => balanceDue <= 0.009;
   String get status =>
-      isPaid ? 'Paid' : (paidAmount > 0 ? 'Partial' : 'Udhaar');
+      isPaid ? 'Pago' : (paidAmount > 0 ? 'Parcial' : 'Fiado');
 
   Map<String, dynamic> toJson() => {
     'id': id,
@@ -95,14 +95,14 @@ class Invoice {
     number: j['number'] as String? ?? '',
     date: DateTime.tryParse(j['date'] as String? ?? '') ?? DateTime.now(),
     partyId: j['partyId'] as String?,
-    partyName: j['partyName'] as String? ?? 'Walk-in Customer',
+    partyName: j['partyName'] as String? ?? 'Cliente do balcão',
     lines: ((j['lines'] as List?) ?? [])
         .map((e) => InvoiceLine.fromJson(e as Map<String, dynamic>))
         .toList(),
     discount: (j['discount'] as num? ?? 0).toDouble(),
     taxRate: (j['taxRate'] as num? ?? 0).toDouble(),
     paidAmount: (j['paidAmount'] as num? ?? 0).toDouble(),
-    paymentMethod: j['paymentMethod'] as String? ?? 'Cash',
+    paymentMethod: j['paymentMethod'] as String? ?? 'Dinheiro',
     note: j['note'] as String? ?? '',
   );
 }

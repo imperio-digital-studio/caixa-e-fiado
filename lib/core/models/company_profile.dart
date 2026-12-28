@@ -10,15 +10,15 @@ class CompanyProfile {
   final String language;
 
   const CompanyProfile({
-    this.shopName = 'My Dukaan',
+    this.shopName = 'Minha Loja',
     this.ownerName = '',
     this.phone = '',
     this.address = '',
     this.ntn = '',
     this.strn = '',
-    this.currencyCode = 'PKR',
+    this.currencyCode = 'BRL',
     this.defaultTaxRate = 0,
-    this.language = 'en',
+    this.language = 'pt',
   });
 
   bool get isUrdu => language == 'ur';
@@ -26,15 +26,11 @@ class CompanyProfile {
   String get currencySymbol {
     switch (currencyCode) {
       case 'USD':
-        return '\$';
-      case 'AED':
-        return 'AED ';
+        return 'US\$ ';
       case 'EUR':
-        return '€';
-      case 'GBP':
-        return '£';
+        return '€ ';
       default:
-        return 'Rs ';
+        return 'R\$ ';
     }
   }
 
@@ -75,14 +71,14 @@ class CompanyProfile {
   };
 
   factory CompanyProfile.fromJson(Map<String, dynamic> j) => CompanyProfile(
-    shopName: j['shopName'] as String? ?? 'My Dukaan',
+    shopName: j['shopName'] as String? ?? 'Minha Loja',
     ownerName: j['ownerName'] as String? ?? '',
     phone: j['phone'] as String? ?? '',
     address: j['address'] as String? ?? '',
     ntn: j['ntn'] as String? ?? '',
     strn: j['strn'] as String? ?? '',
-    currencyCode: j['currencyCode'] as String? ?? 'PKR',
+    currencyCode: j['currencyCode'] as String? ?? 'BRL',
     defaultTaxRate: (j['defaultTaxRate'] as num? ?? 0).toDouble(),
-    language: j['language'] as String? ?? 'en',
+    language: j['language'] as String? ?? 'pt',
   );
 }

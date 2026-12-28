@@ -6,6 +6,7 @@ import '../../core/i18n/strings.dart';
 import '../../core/models/party.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/utils/format.dart';
+import '../../core/widgets/apoiar.dart';
 import '../../core/widgets/common.dart';
 
 class DashboardScreen extends ConsumerWidget {
@@ -33,11 +34,14 @@ class DashboardScreen extends ConsumerWidget {
           );
 
     if (state.isEmpty) {
-      return EmptyState(
+      return Column(
+        children: [
+          Expanded(
+            child: EmptyState(
         icon: Icons.storefront_outlined,
-        title: 'Welcome to ${p.shopName}',
+        title: 'Bem-vindo à ${p.shopName}',
         message:
-            'Start with sample data to see a full Pakistani kiryana shop running in DukaanERP, or add your first product and bill.',
+            'Comece com os dados de exemplo para ver um mercadinho funcionando, ou cadastre seu primeiro produto e faça a primeira venda.',
         action: Wrap(
           spacing: 10,
           children: [
@@ -53,6 +57,13 @@ class DashboardScreen extends ConsumerWidget {
             ),
           ],
         ),
+            ),
+          ),
+          const Padding(
+            padding: EdgeInsets.fromLTRB(16, 0, 16, 16),
+            child: ApoiarCard(),
+          ),
+        ],
       );
     }
 
@@ -72,7 +83,7 @@ class DashboardScreen extends ConsumerWidget {
                 value: money(p, state.salesOn(now)),
                 icon: Icons.today_outlined,
                 sub:
-                    '${state.invoices.where((i) => isSameDay(i.date, now)).length} bills',
+                    '${state.invoices.where((i) => isSameDay(i.date, now)).length} vendas',
               ),
               KpiCard(
                 label: s.monthSales,
@@ -84,7 +95,7 @@ class DashboardScreen extends ConsumerWidget {
                 value: money(p, state.totalReceivables),
                 icon: Icons.menu_book_outlined,
                 accent: AppTheme.warning,
-                sub: '${dueParties.length} customers',
+                sub: '${dueParties.length} clientes',
               ),
               KpiCard(
                 label: s.cashReceivedToday,
@@ -101,7 +112,7 @@ class DashboardScreen extends ConsumerWidget {
                 label: s.stockValue,
                 value: money(p, state.stockValueCost),
                 icon: Icons.warehouse_outlined,
-                sub: '${state.products.length} products',
+                sub: '${state.products.length} produtos',
               ),
             ];
             return GridView.builder(
@@ -123,7 +134,7 @@ class DashboardScreen extends ConsumerWidget {
             s.lowStock,
             trailing: TextButton(
               onPressed: () => onJump(2),
-              child: const Text('Open inventory'),
+              child: const Text('Abrir estoque'),
             ),
           ),
           Card(
@@ -143,7 +154,7 @@ class DashboardScreen extends ConsumerWidget {
                     ),
                     title: Text(prod.name),
                     trailing: Text(
-                      '${qty(prod.stock)} ${prod.unit} left',
+                      '${qty(prod.stock)} ${prod.unit} restando',
                       style: TextStyle(
                         fontWeight: FontWeight.w600,
                         color: prod.isOutOfStock
@@ -160,14 +171,14 @@ class DashboardScreen extends ConsumerWidget {
           s.recentInvoices,
           trailing: TextButton(
             onPressed: () => onJump(5),
-            child: const Text('All reports'),
+            child: const Text('Todos os relatórios'),
           ),
         ),
         Card(
           child: state.invoices.isEmpty
               ? const Padding(
                   padding: EdgeInsets.all(16),
-                  child: Text('No bills yet. Open POS Billing to make one.'),
+                  child: Text('Nenhuma venda ainda. Abra o Caixa para fazer a primeira.'),
                 )
               : Column(
                   children: [
@@ -212,7 +223,7 @@ class DashboardScreen extends ConsumerWidget {
                     title: Text(party.name),
                     subtitle: Text(
                       state.oldestDueDate(party.id) != null
-                          ? 'Due since ${dateFmt(state.oldestDueDate(party.id)!)}'
+                          ? 'Devendo desde ${dateFmt(state.oldestDueDate(party.id)!)}'
                           : '',
                     ),
                     trailing: Text(
@@ -224,6 +235,8 @@ class DashboardScreen extends ConsumerWidget {
             ),
           ),
         ],
+        const SizedBox(height: 20),
+        const ApoiarCard(),
         const SizedBox(height: 24),
       ],
     );

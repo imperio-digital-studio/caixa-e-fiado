@@ -45,7 +45,7 @@ class KpiCard extends StatelessWidget {
               style: const TextStyle(
                 fontSize: 19,
                 fontWeight: FontWeight.w700,
-                color: AppTheme.ink,
+                color: Theme.of(context).colorScheme.onSurface,
               ),
               overflow: TextOverflow.ellipsis,
             ),
@@ -103,7 +103,7 @@ class EmptyState extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(icon, size: 42, color: AppTheme.muted),
+            Icon(icon, size: 42, color: Theme.of(context).colorScheme.onSurfaceVariant),
             const SizedBox(height: 12),
             Text(title, style: Theme.of(context).textTheme.titleMedium),
             const SizedBox(height: 6),
@@ -133,12 +133,12 @@ Future<bool> confirmDialog(
       actions: [
         TextButton(
           onPressed: () => Navigator.pop(ctx, false),
-          child: const Text('Cancel'),
+          child: const Text('Cancelar'),
         ),
         FilledButton(
           style: FilledButton.styleFrom(backgroundColor: AppTheme.danger),
           onPressed: () => Navigator.pop(ctx, true),
-          child: const Text('Yes, continue'),
+          child: const Text('Sim, continuar'),
         ),
       ],
     ),
@@ -153,7 +153,11 @@ void showMsg(BuildContext context, String message) {
 }
 
 String? requiredText(String? v) =>
-    (v == null || v.trim().isEmpty) ? 'Required' : null;
+    (v == null || v.trim().isEmpty) ? 'Obrigatório' : null;
 
-double parseAmount(String raw) =>
-    double.tryParse(raw.replaceAll(',', '').trim()) ?? 0;
+/// Aceita 12,50 / 1.234,56 / 12.50 (jeito brasileiro de digitar).
+double parseAmount(String raw) {
+  var s = raw.trim().replaceAll('R\$', '').trim();
+  if (s.contains(',')) s = s.replaceAll('.', '').replaceAll(',', '.');
+  return double.tryParse(s) ?? 0;
+}

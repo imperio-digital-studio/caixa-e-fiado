@@ -10,10 +10,10 @@ class Expense {
   const Expense({
     required this.id,
     required this.date,
-    this.category = 'General',
+    this.category = 'Geral',
     required this.title,
     required this.amount,
-    this.paymentMethod = 'Cash',
+    this.paymentMethod = 'Dinheiro',
     this.note = '',
   });
 
@@ -30,10 +30,10 @@ class Expense {
   factory Expense.fromJson(Map<String, dynamic> j) => Expense(
     id: j['id'] as String,
     date: DateTime.tryParse(j['date'] as String? ?? '') ?? DateTime.now(),
-    category: j['category'] as String? ?? 'General',
+    category: j['category'] as String? ?? 'Geral',
     title: j['title'] as String? ?? '',
     amount: (j['amount'] as num? ?? 0).toDouble(),
-    paymentMethod: j['paymentMethod'] as String? ?? 'Cash',
+    paymentMethod: j['paymentMethod'] as String? ?? 'Dinheiro',
     note: j['note'] as String? ?? '',
   );
 }

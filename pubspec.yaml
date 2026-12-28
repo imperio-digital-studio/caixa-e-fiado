@@ -1,5 +1,5 @@
-name: dukaan_erp
-description: "DukaanERP - free, offline-first ERP, POS and udhaar khata for small shops. No server, no account, no subscription."
+name: caixa_e_fiado
+description: "Caixa e Fiado - caixa, estoque e caderneta de fiado grátis e offline para mercadinhos e pequenos comércios. Império Digital. Sem conta, sem mensalidade."
 publish_to: 'none'
 version: 1.0.0+1
 

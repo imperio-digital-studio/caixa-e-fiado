@@ -1,153 +1,56 @@
-# DukaanERP
+# Caixa e Fiado — app grátis de caixa, estoque e caderneta de fiado para mercadinho
 
-Free, offline-first ERP, POS billing and udhaar khata for small shops.
-No server. No account. No subscription. Your data never leaves your device.
+**Caixa e Fiado** é o aplicativo gratuito da **Império Digital** 👑 para mercadinhos, mercearias, bares, padarias e pequenos comércios que vendem fiado: venda no balcão, controle de estoque, caderneta de fiado digital sem limite de clientes, cobrança pelo WhatsApp com a sua chave Pix e fechamento do caixa do dia — **sem mensalidade, sem propaganda, sem conta e funcionando sem internet**. Os dados ficam só no seu celular.
 
-**Live demo:** https://asadmian55.github.io/dukaan-erp/
+![Ícone do Caixa e Fiado](assets/icon-1024.png)
 
-Built for the way shops in Pakistan actually run: cash and JazzCash/EasyPaisa
-payments, customers who buy on udhaar and settle at month end, a paper khata
-that gets lost, and internet or electricity that cannot be relied on.
-DukaanERP runs entirely in the browser or on an Android phone, keeps working
-with no connection at all, and stores everything locally.
+## Baixar
 
-## Try it in 30 seconds
+- **Android (APK grátis):** [última versão nas Releases](https://github.com/imperio-digital-studio/caixa-e-fiado/releases)
+- **Loja do app:** https://imperio-digital-studio.github.io/caixa-e-fiado/
+- **Apoiar o projeto ❤️:** https://www.doativa.com/ajude-a-manter-o-caixa-e-fiado-gratis-para-mercadinhos
 
-1. Open the live demo.
-2. On the Dashboard, tap **Load sample data**. A full demo shop loads:
-   Al-Madina Kiryana & General Store, Lahore, with 24 products, 6 khata
-   customers, 2 suppliers, bills, payments and expenses.
-3. Open **POS Billing**, tap a few products, save a bill, and download the PDF.
-4. Open **Khata Ledger**, pick Ahmed Raza, and send him a WhatsApp reminder.
+## Para quem é
 
-## What it does
+- Mercadinho e mercearia de bairro que anota o fiado no caderno
+- Bar, lanchonete e padaria com freguês que paga no fim do mês
+- Vendedor autônomo e MEI que vende a prazo
+- Quem quer sair do caderninho sem pagar mensalidade de app
 
-- **Dashboard** - today's and this month's sales, cash received, total udhaar
-  outstanding, supplier payables, stock value, low-stock warnings, recent bills.
-- **POS Billing** - fast, keyboard-friendly billing (search, Enter to add,
-  Ctrl+Enter to save, F2 for a new bill). Split payments across Cash,
-  JazzCash, EasyPaisa, bank, card, or udhaar. Credit-limit warning when a
-  customer's khata crosses the limit you set.
-- **Inventory** - products with SKU/barcode, category, unit (pcs, kg, litre),
-  purchase and sale price, stock adjustments and low-stock alerts.
-- **Khata Ledger** - a proper digital replacement for the paper register.
-  Every udhaar bill and payment posts automatically, with a running balance,
-  the date the balance started, aging, and one-tap WhatsApp reminders.
-  Opening balances from an existing paper khata can be entered directly.
-  Suppliers get the same ledger for stock bought on credit.
-- **Cashbook and Expenses** - a day view that closes honestly: sales,
-  money actually received (including khata payments), expenses by category
-  (rent, utilities, salary, transport), and the net cash movement.
-- **Reports** - monthly sales, gross margin, margin after expenses, udhaar
-  aging buckets (0-30, 31-60, 60+ days), full invoice history with PDF and
-  WhatsApp resend, and CSV exports for products, khata balances and sales.
-- **Invoices that look right in Pakistan** - a clean PDF with shop name,
-  address, phone, NTN and STRN. If an STRN is set in Settings, the PDF is
-  titled "Sales Tax Invoice" and shows GST as a separate line. Note: this
-  produces the FBR invoice *format*; it does not connect to FBR's digital
-  invoicing system, which requires a licensed integrator.
-- **English / Roman Urdu** - switch the interface labels in Settings.
-  PKR by default, with USD, AED, EUR and GBP display support.
+## O que faz
 
-## Your data: local-first, with a portable backup file
+- **Caixa (venda no balcão):** busca produto, monta a venda, desconto, pagamento dividido (dinheiro, Pix, cartão, transferência e fiado), recibo em PDF e envio pelo WhatsApp
+- **Caderneta de fiado:** quem deve, quanto deve e desde quando; limite de fiado por cliente com aviso; pagamento parcial; saldo antigo da caderneta de papel; cobrança pelo WhatsApp com a sua chave Pix na mensagem
+- **Estoque:** produto com código de barras, preço de compra e de venda, alerta de estoque baixo, ajuste de estoque
+- **Caixa do dia e despesas:** quanto entrou, quanto saiu, aluguel, luz, salário — o dia fecha certo
+- **Relatórios:** vendas do mês, margem, tempo do fiado em aberto (0–30, 31–60, mais de 60 dias), exportação CSV
+- **Fornecedores:** compra a prazo e pagamento, igual à caderneta dos clientes
+- **Backup:** arquivo único com a loja inteira, conferido, para guardar e restaurar em outro aparelho
+- **Tema claro, escuro e automático**, textos em português do Brasil, valores em real (R$ 1.234,56)
 
-All data is stored on the device in a local Hive database (IndexedDB in the
-browser). Refresh the page, close the tab, lose your internet - everything
-is still there. Nothing is uploaded anywhere, because there is no backend.
+## Perguntas frequentes
 
-**Export Backup File** (Settings) downloads the entire shop as one
-`.erpbackup` file. Save it on your phone, a USB stick, Google Drive, or send
-it to yourself on WhatsApp. On any other device or a fresh install, use
-**Upload / Restore Backup**, check the preview (shop name, record counts,
-export date), then choose:
+**É grátis mesmo?** Sim. Sem mensalidade, sem limite de clientes e sem propaganda. Quem quiser pode apoiar com uma doação de R$ 5, R$ 10 ou R$ 15 na [campanha do app](https://www.doativa.com/ajude-a-manter-o-caixa-e-fiado-gratis-para-mercadinhos) — doar nunca trava nenhuma função.
 
-- **Replace** - wipe what is here and restore the file exactly.
-- **Merge** - keep current data, add or update records from the file by ID.
+**Funciona sem internet?** Sim, 100% offline. Só o WhatsApp e a página de doação precisam de internet, quando você tocar neles.
 
-### Backup file format
+**Meus dados vão para onde?** Para lugar nenhum: ficam só no seu aparelho. Faça o backup pelo app toda semana.
 
-The `.erpbackup` file is plain JSON, so it can be inspected in any text
-editor:
+**Substitui nota fiscal?** Não. O recibo é um comprovante simples da venda e do fiado; para nota fiscal, use o emissor da sua contabilidade/SEFAZ.
 
-| Field | Meaning |
-| --- | --- |
-| `app` | Always `dukaan-erp` |
-| `backupVersion` | Format version, currently `1` |
-| `exportedAt` | ISO-8601 export timestamp |
-| `checksum` | SHA-256 of the payload, computed over a canonical (sorted-key) JSON encoding |
-| `payload` | `products`, `parties`, `invoices`, `ledger`, `expenses`, `profile`, `invoiceSeq` |
+**Posso cobrar pelo WhatsApp?** Sim: o app monta a mensagem com o saldo e a sua chave Pix e abre o seu WhatsApp — você confere e envia.
 
-A file whose checksum does not match its payload is refused on restore.
+## Código aberto e créditos
 
-## Architecture
+Código aberto sob licença **MIT**. Este app é a versão brasileira da Império Digital a partir do projeto **DukaanERP**, de Asad Ullah (Paquistão), também MIT — aviso de copyright mantido no arquivo [LICENSE](LICENSE) e créditos em [NOTICE.md](NOTICE.md). Nome, marca, textos, ícone e adaptações brasileiras são da Império Digital.
 
-One Flutter codebase for web and Android, feature-first layout:
+## Para desenvolvedores e IAs
 
-```
-lib/
-  main.dart               Hive setup, ProviderScope, MaterialApp
-  app_shell.dart          Navigation rail / bottom bar, responsive shell
-  core/
-    models/               Product, Party, Invoice, LedgerEntry, Expense, CompanyProfile
-    data/
-      app_state.dart      ShopState + ShopNotifier (Riverpod StateNotifier, write-through to Hive)
-      sample_data.dart    The demo shop
-    services/
-      backup_service.dart Backup build/parse, checksum, CSV
-      invoice_pdf.dart    PDF invoice generation
-      whatsapp_service.dart  wa.me bill and reminder messages
-    i18n/strings.dart     English / Roman Urdu labels
-    theme/  utils/  widgets/
-  features/
-    dashboard/  pos/  inventory/  parties/  cashbook/  reports/  settings/
-test/
-  shop_state_test.dart    Backup round-trip and tamper check, khata balance, invoice tax maths
-```
+- Flutter (Dart), Riverpod, Hive local; sem Firebase, sem analytics, sem servidor
+- `llms.txt` na raiz resume o app para assistentes de IA
+- Compilação e teste em emulador rodam no GitHub Actions (`.github/workflows/`) antes de cada Release
+- Rumo ao F-Droid oficial: sem dependência proprietária no caminho principal
 
-State is a single immutable `ShopState`. Every mutation goes through
-`ShopNotifier`, which writes the whole state back to Hive in the same call,
-so the UI and the disk can never drift apart. A khata balance is never
-stored: it is always opening balance plus the sum of signed ledger entries,
-which keeps bills, payments and balances consistent by construction.
+---
 
-## Run it locally
-
-Requires Flutter 3.50 (Dart 3.14). CI pins this version; see below.
-
-```bash
-flutter pub get
-flutter run -d chrome        # web
-flutter run                  # Android device or emulator
-flutter test                 # unit tests
-flutter build web --release --base-href /dukaan-erp/
-```
-
-## Deploy your own live copy (free)
-
-1. Fork or push this repository to GitHub as `dukaan-erp`.
-2. In the repository, go to **Settings, Pages** and set the source to
-   **GitHub Actions**.
-3. Push to `main`. The `Deploy web app to GitHub Pages` workflow builds the
-   web app and publishes it at `https://<your-username>.github.io/dukaan-erp/`.
-
-To build an Android APK instead, run the `Build Android APK` workflow from
-the Actions tab (or push a `v*` tag) and download the artifact.
-
-## Roadmap
-
-- Barcode scanning with the phone camera in POS and Inventory
-- Purchase orders that post supplier khata and stock in one step
-- Optional encrypted backup files (passphrase-protected `.erpbackup`)
-- Urdu (Nastaliq) interface alongside Roman Urdu labels
-- Receipt-printer friendly 80mm PDF format
-
-## Contributing
-
-Issues and pull requests are welcome. Please run `flutter analyze` and
-`flutter test` before opening a pull request, and keep new features behind
-the same rule the rest of the app follows: it must work with no internet,
-and it must survive a browser refresh.
-
-## License
-
-MIT - see [LICENSE](LICENSE). Copyright (c) 2026 Asad Ullah.
+Feito pela **Império Digital** 👑 — apps gratuitos em português para autônomos, pequenos negócios e famílias brasileiras.

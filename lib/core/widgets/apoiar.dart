@@ -21,12 +21,26 @@ class ApoiarCard extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(
-              'Apoiar o app ❤️',
-              style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                    color: scheme.onPrimaryContainer,
-                    fontWeight: FontWeight.bold,
+            Row(
+              children: [
+                Image.asset(
+                  'assets/branding/logo.png',
+                  width: 40,
+                  height: 40,
+                  semanticLabel: 'Logo da Império Digital',
+                ),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: Text(
+                    'Apoiar o app ❤️',
+                    style:
+                        Theme.of(context).textTheme.titleMedium?.copyWith(
+                              color: scheme.onPrimaryContainer,
+                              fontWeight: FontWeight.bold,
+                            ),
                   ),
+                ),
+              ],
             ),
             const SizedBox(height: 6),
             Row(

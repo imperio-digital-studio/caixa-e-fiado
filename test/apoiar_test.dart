@@ -22,6 +22,7 @@ void main() {
     expect(find.text('Doar e apoiar'), findsOneWidget);
     expect(find.text('QR Code'), findsOneWidget);
     expect(find.byType(QrImageView), findsOneWidget);
+    expect(find.byType(Image), findsOneWidget); // logo da Império Digital
     expect(find.textContaining('Controle de Fiado e Caixa'), findsOneWidget);
   });
 }

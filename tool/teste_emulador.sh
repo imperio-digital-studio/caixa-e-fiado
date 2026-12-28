@@ -15,7 +15,7 @@ grep -q "$PKG" resumed.txt || exit 14
 adb exec-out screencap -p > tela-inicial-claro.png
 adb shell uiautomator dump /sdcard/ui.xml
 adb pull /sdcard/ui.xml ui-inicial.xml
-grep -o 'text="[^"]*"' ui-inicial.xml | sort -u | tee textos-inicial.txt
+grep -oE '(text|content-desc)="[^"]*"' ui-inicial.xml | sort -u | tee textos-inicial.txt
 # Traducao pt-BR: nada da base antiga na tela inicial.
 if grep -qiE 'Dukaan|Khata|Udhaar|Dashboard|POS Billing|Inventory|Cashbook|Reports|Settings' textos-inicial.txt; then
   echo "TELA INICIAL AINDA COM TEXTO ANTIGO" | tee traducao.txt

@@ -22,6 +22,8 @@ appId: br.com.imperiodigital.caixaefiado
     element:
       text: ".*Apoiar o app.*"
 - assertVisible: ".*QR Code.*"
-- assertVisible: ".*Doar e apoiar.*"
+- scrollUntilVisible:
+    element:
+      text: ".*Doar e apoiar.*"
 - tapOn: ".*Início.*"
 - assertVisible: ".*Início.*"

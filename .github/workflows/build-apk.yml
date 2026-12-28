@@ -1,5 +1,9 @@
 name: Compilar APK (Controle de Fiado e Caixa)
+# Espaçamento entre releases (ordem 28/12/2026): o teste verde compila o APK,
+# mas PUBLICAR a Release é manual (workflow_dispatch), só depois de conferir
+# que passaram >=90 min da última release de app. Sem verde, sem release.
 on:
+  workflow_dispatch:
   workflow_run:
     workflows: ["Teste no emulador (Controle de Fiado e Caixa)"]
     types: [completed]
@@ -11,14 +15,14 @@ permissions:
   contents: write
 jobs:
   build:
-    if: github.event.workflow_run.conclusion == 'success'
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
         with:
           # Compila exatamente o commit que passou no teste do emulador.
-          ref: ${{ github.event.workflow_run.head_sha }}
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -47,11 +51,11 @@ jobs:
             build/app/outputs/flutter-apk/app-release.apk
             build.log
           if-no-files-found: ignore
-      - name: Publicar APK na Release v1.0.1
-        if: success()
+      - name: Publicar APK na Release v1.0.2 (manual, após espaçamento)
+        if: success() && github.event_name == 'workflow_dispatch'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          cp build/app/outputs/flutter-apk/app-release.apk caixa-e-fiado-v1.0.1.apk
-          gh release view v1.0.1 >/dev/null 2>&1 || gh release create v1.0.1 --title "Controle de Fiado e Caixa v1.0.1" --notes "Controle de fiado e caixa grátis para mercadinho: caderneta de fiado digital sem internet, controle de caixa e estoque, cobrança no WhatsApp com Pix. App da Império Digital, sem mensalidade, sem propaganda e sem limite de clientes. Baixe o APK abaixo e instale no Android. Apoie na campanha única da Império Digital: https://www.doativa.com/ajude-a-manter-o-orcamento-rapido-gratis-para-autonomos"
-          gh release upload v1.0.1 caixa-e-fiado-v1.0.1.apk --clobber
+          cp build/app/outputs/flutter-apk/app-release.apk caixa-e-fiado-v1.0.2.apk
+          gh release view v1.0.2 >/dev/null 2>&1 || gh release create v1.0.2 --title "Controle de Fiado e Caixa v1.0.2" --notes "Controle de fiado e caixa grátis para mercadinho: caderneta de fiado digital sem internet, controle de caixa e estoque, cobrança no WhatsApp com Pix. App da Império Digital, sem mensalidade, sem propaganda e sem limite de clientes. Baixe o APK abaixo e instale no Android. Apoie na campanha única da Império Digital: https://www.doativa.com/ajude-a-manter-o-orcamento-rapido-gratis-para-autonomos"
+          gh release upload v1.0.2 caixa-e-fiado-v1.0.2.apk --clobber

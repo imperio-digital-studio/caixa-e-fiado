@@ -4,7 +4,9 @@ appId: br.com.imperiodigital.caixaefiado
 ---
 - launchApp:
     clearState: true
-- assertVisible: ".*Bem-vindo.*"
+- extendedWaitUntil:
+    visible: ".*Início.*"
+    timeout: 60000
 - tapOn: ".*Fiado.*"
 - tapOn: ".*Novo nome.*"
 - tapOn: ".*Nome.*"

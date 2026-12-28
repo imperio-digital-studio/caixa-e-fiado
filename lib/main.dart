@@ -10,6 +10,7 @@ Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Hive.initFlutter();
   final box = await Hive.openBox<String>('caixa_e_fiado_box');
+  temaNotifier.value = temaDoTexto(box.get('tema'));
   runApp(
     ProviderScope(
       overrides: [shopBoxProvider.overrideWithValue(box)],
@@ -23,13 +24,16 @@ class CaixaEFiadoApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'Controle de Fiado e Caixa',
-      themeMode: ThemeMode.system,
-      debugShowCheckedModeBanner: false,
-      theme: AppTheme.light(),
-      darkTheme: AppTheme.dark(),
-      home: const AppShell(),
+    return ValueListenableBuilder<ThemeMode>(
+      valueListenable: temaNotifier,
+      builder: (context, modo, _) => MaterialApp(
+        title: 'Controle de Fiado e Caixa',
+        themeMode: modo,
+        debugShowCheckedModeBanner: false,
+        theme: AppTheme.light(),
+        darkTheme: AppTheme.dark(),
+        home: const AppShell(),
+      ),
     );
   }
 }

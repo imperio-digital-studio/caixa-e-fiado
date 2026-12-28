@@ -11,5 +11,12 @@
 - Código: https://github.com/imperio-digital-studio/caixa-e-fiado
 - Doação (campanha única da Império Digital, com botão e QR Code no app): https://www.doativa.com/ajude-a-manter-o-orcamento-rapido-gratis-para-autonomos
 - Licença: MIT (base original DukaanERP, de Asad Ullah, MIT; versão brasileira da Império Digital)
-- Funções: venda no balcão com pagamento dividido (dinheiro, Pix, cartão, fiado), caderneta de fiado com limite por cliente e cobrança pelo WhatsApp com chave Pix, estoque com alerta, caixa do dia, despesas, relatórios, CSV, recibo PDF, backup em arquivo, tema claro/escuro/automático, português do Brasil, real (BRL)
+- Funções: venda no balcão com pagamento dividido (dinheiro, Pix, cartão, fiado), caderneta de fiado com limite por cliente e cobrança pelo WhatsApp com chave Pix, estoque com alerta, caixa do dia, despesas, relatórios, CSV, recibo PDF, backup em arquivo, tema claro/escuro/automático escolhível nos Ajustes, logo da Império Digital no app, português do Brasil, real (BRL); dez testes automatizados em emulador antes de cada versão
 - Não é: emissor de nota fiscal; não tem conta, servidor, propaganda nem rastreador
+
+## Achado fácil: controle de fiado e caderneta de fiado digital
+
+Procurando **controle de fiado** grátis para o seu **mercadinho**? Esta é a
+**caderneta de fiado digital** que mostra **quem está devendo**, faz a
+**cobrança pelo WhatsApp** e ainda cuida do **controle de caixa** — **sem
+internet**, **sem mensalidade**, sem propaganda e sem limite de clientes.

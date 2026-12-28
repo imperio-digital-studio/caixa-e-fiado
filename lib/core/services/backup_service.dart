@@ -53,7 +53,7 @@ class BackupService {
   static BackupPreview parseBackupFile(String text) {
     final decoded = jsonDecode(text);
     if (decoded is! Map<String, dynamic>) {
-      throw const FormatException('Este arquivo não é um backup do Caixa e Fiado.');
+      throw const FormatException('Este arquivo não é um backup do Controle de Fiado e Caixa.');
     }
     if (decoded['app'] != appTag) {
       throw const FormatException('Este backup é de outro aplicativo.');

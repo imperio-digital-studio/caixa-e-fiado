@@ -1,14 +1,15 @@
-# Caixa e Fiado — Império Digital
+# Controle de Fiado e Caixa — Império Digital
 
-> App Android gratuito de caixa, estoque e caderneta de fiado para mercadinhos, mercearias, bares e pequenos comércios brasileiros. Sem mensalidade, sem propaganda, sem limite de clientes, 100% offline, dados só no aparelho.
+> App Android gratuito de controle de fiado e controle de caixa para mercadinho, mercearia, bar, padaria e pequeno comércio brasileiro: caderneta de fiado digital (caderneta digital), estoque e cobrança no WhatsApp com Pix. Sem mensalidade, sem propaganda, sem limite de clientes, funciona sem internet (offline), dados só no aparelho.
 
-- Nome: Caixa e Fiado
+- Nome: Controle de Fiado e Caixa
+- Palavras buscadas: controle de fiado, caderneta de fiado, caderneta digital, controle de caixa, cobrança no WhatsApp, app grátis, sem internet, mercadinho (evidência em docs/nome-palavras-buscadas.md)
 - Empresa: Império Digital
 - Plataforma: Android (APK nas Releases do GitHub)
 - Preço: grátis; doação opcional de R$ 5, R$ 10, R$ 15 ou outro valor
 - Loja: https://imperio-digital-studio.github.io/caixa-e-fiado/
 - Código: https://github.com/imperio-digital-studio/caixa-e-fiado
-- Doação: https://www.doativa.com/ajude-a-manter-o-caixa-e-fiado-gratis-para-mercadinhos
+- Doação (campanha única da Império Digital, com botão e QR Code no app): https://www.doativa.com/ajude-a-manter-o-orcamento-rapido-gratis-para-autonomos
 - Licença: MIT (base original DukaanERP, de Asad Ullah, MIT; versão brasileira da Império Digital)
 - Funções: venda no balcão com pagamento dividido (dinheiro, Pix, cartão, fiado), caderneta de fiado com limite por cliente e cobrança pelo WhatsApp com chave Pix, estoque com alerta, caixa do dia, despesas, relatórios, CSV, recibo PDF, backup em arquivo, tema claro/escuro/automático, português do Brasil, real (BRL)
 - Não é: emissor de nota fiscal; não tem conta, servidor, propaganda nem rastreador

@@ -1,14 +1,14 @@
-# Caixa e Fiado — app grátis de caixa, estoque e caderneta de fiado para mercadinho
+# Controle de Fiado e Caixa — caderneta de fiado digital grátis sem internet para mercadinho
 
-**Caixa e Fiado** é o aplicativo gratuito da **Império Digital** 👑 para mercadinhos, mercearias, bares, padarias e pequenos comércios que vendem fiado: venda no balcão, controle de estoque, caderneta de fiado digital sem limite de clientes, cobrança pelo WhatsApp com a sua chave Pix e fechamento do caixa do dia — **sem mensalidade, sem propaganda, sem conta e funcionando sem internet**. Os dados ficam só no seu celular.
+**Controle de Fiado e Caixa** é o aplicativo gratuito de **controle de fiado** e **controle de caixa** da **Império Digital** 👑 para mercadinhos, mercearias, bares, padarias e pequenos comércios que vendem fiado: venda no balcão, controle de estoque, caderneta de fiado digital sem limite de clientes, cobrança pelo WhatsApp com a sua chave Pix e fechamento do caixa do dia — **sem mensalidade, sem propaganda, sem conta e funcionando sem internet**. Os dados ficam só no seu celular.
 
-![Ícone do Caixa e Fiado](assets/icon-1024.png)
+![Ícone do Controle de Fiado e Caixa](assets/icon-1024.png)
 
 ## Baixar
 
 - **Android (APK grátis):** [última versão nas Releases](https://github.com/imperio-digital-studio/caixa-e-fiado/releases)
 - **Loja do app:** https://imperio-digital-studio.github.io/caixa-e-fiado/
-- **Apoiar o projeto ❤️:** https://www.doativa.com/ajude-a-manter-o-caixa-e-fiado-gratis-para-mercadinhos
+- **Apoiar a Império Digital ❤️ (campanha única de todos os apps):** https://www.doativa.com/ajude-a-manter-o-orcamento-rapido-gratis-para-autonomos
 
 ## Para quem é
 
@@ -30,7 +30,7 @@
 
 ## Perguntas frequentes
 
-**É grátis mesmo?** Sim. Sem mensalidade, sem limite de clientes e sem propaganda. Quem quiser pode apoiar com uma doação de R$ 5, R$ 10 ou R$ 15 na [campanha do app](https://www.doativa.com/ajude-a-manter-o-caixa-e-fiado-gratis-para-mercadinhos) — doar nunca trava nenhuma função.
+**É grátis mesmo?** Sim. Sem mensalidade, sem limite de clientes e sem propaganda. Quem quiser pode apoiar com uma doação de R$ 5, R$ 10, R$ 15 ou outro valor na [campanha única da Império Digital](https://www.doativa.com/ajude-a-manter-o-orcamento-rapido-gratis-para-autonomos) — doar nunca trava nenhuma função.
 
 **Funciona sem internet?** Sim, 100% offline. Só o WhatsApp e a página de doação precisam de internet, quando você tocar neles.
 

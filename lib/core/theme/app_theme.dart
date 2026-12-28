@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-/// Tema do Caixa e Fiado (Império Digital): azul royal da categoria
+/// Tema do Controle de Fiado e Caixa (Império Digital): azul royal da categoria
 /// vendas/fiado, claro, escuro e automático do sistema.
 class AppTheme {
   static const primary = Color(0xFF2563EB);

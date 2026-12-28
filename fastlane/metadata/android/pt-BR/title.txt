@@ -1,1 +1,1 @@
-Caixa e Fiado
+Controle de Fiado e Caixa

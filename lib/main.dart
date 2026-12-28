@@ -24,7 +24,7 @@ class CaixaEFiadoApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Caixa e Fiado',
+      title: 'Controle de Fiado e Caixa',
       themeMode: ThemeMode.system,
       debugShowCheckedModeBanner: false,
       theme: AppTheme.light(),

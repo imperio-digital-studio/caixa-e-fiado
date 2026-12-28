@@ -1,7 +1,7 @@
 name: caixa_e_fiado
-description: "Caixa e Fiado - caixa, estoque e caderneta de fiado grátis e offline para mercadinhos e pequenos comércios. Império Digital. Sem conta, sem mensalidade."
+description: "Controle de Fiado e Caixa - caderneta de fiado digital grátis, sem internet, com controle de caixa, estoque e cobrança no WhatsApp para mercadinho. Império Digital. Sem conta, sem mensalidade."
 publish_to: 'none'
-version: 1.0.0+1
+version: 1.0.1+2
 
 environment:
   sdk: '>=3.8.0 <4.0.0'
@@ -22,6 +22,7 @@ dependencies:
   url_launcher: ^6.3.1
   crypto: ^3.0.6
   uuid: ^4.5.1
+  qr_flutter: ^4.1.0
 
 dev_dependencies:
   flutter_test:

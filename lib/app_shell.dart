@@ -92,7 +92,7 @@ class _AppShellState extends ConsumerState<AppShell> {
               leading: const Padding(
                 padding: EdgeInsets.symmetric(vertical: 14),
                 child: Text(
-                  '👑 Caixa e Fiado',
+                  '👑 Controle de Fiado e Caixa',
                   style: TextStyle(fontWeight: FontWeight.w800, fontSize: 13.5),
                 ),
               ),

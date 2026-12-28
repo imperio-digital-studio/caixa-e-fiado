@@ -23,6 +23,8 @@ if grep -qiE 'Dukaan|Khata|Udhaar|Dashboard|POS Billing|Inventory|Cashbook|Repor
 fi
 # Area de doacao visivel na tela inicial (cartao Apoiar o app).
 grep -qi 'Apoiar o app' textos-inicial.txt || { echo "SEM AREA DE DOACAO NA INICIAL" | tee doacao.txt; exit 18; }
+grep -qi 'QR Code' textos-inicial.txt || { echo "SEM QR CODE DE DOACAO NA INICIAL" | tee doacao.txt; exit 19; }
+grep -q 'Controle de Fiado e Caixa' textos-inicial.txt || { echo "NOME NOVO NAO APARECE NA INICIAL" | tee doacao.txt; exit 20; }
 echo "pt-BR e doacao conferidos" | tee traducao.txt
 adb logcat -d > logcat.txt
 grep -iE "FATAL EXCEPTION" logcat.txt > crash.txt || true

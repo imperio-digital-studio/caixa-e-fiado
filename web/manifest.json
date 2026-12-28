@@ -1,11 +1,11 @@
 {
-  "name": "Caixa e Fiado",
-  "short_name": "Caixa e Fiado",
+  "name": "Controle de Fiado e Caixa",
+  "short_name": "Controle de Fiado e Caixa",
   "start_url": ".",
   "display": "standalone",
   "background_color": "#2563EB",
   "theme_color": "#2563EB",
-  "description": "Caixa, estoque e caderneta de fiado grátis e offline para mercadinhos. Império Digital.",
+  "description": "Controle de fiado e caixa: caderneta de fiado digital grátis, sem internet, para mercadinho. Império Digital.",
   "orientation": "portrait-primary",
   "prefer_related_applications": false,
   "icons": [

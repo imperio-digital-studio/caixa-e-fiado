@@ -342,7 +342,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
         ),
         const SizedBox(height: 16),
         Text(
-          'Caixa e Fiado é grátis e de código aberto (MIT), da Império Digital 👑. Sem conta, sem servidor, sem mensalidade. Base original: DukaanERP, de Asad Ullah (MIT).',
+          'Controle de Fiado e Caixa é grátis e de código aberto (MIT), da Império Digital 👑. Sem conta, sem servidor, sem mensalidade. Base original: DukaanERP, de Asad Ullah (MIT).',
           style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant, fontSize: 12.5),
         ),
         const SizedBox(height: 24),

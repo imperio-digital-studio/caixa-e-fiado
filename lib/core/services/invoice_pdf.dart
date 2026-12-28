@@ -216,7 +216,7 @@ Future<Uint8List> buildInvoicePdf(
               style: const pw.TextStyle(fontSize: 9.5),
             ),
             pw.Text(
-              'Gerado com o Caixa e Fiado, da Império Digital — seus dados ficam no seu aparelho.',
+              'Gerado com o Controle de Fiado e Caixa, da Império Digital — seus dados ficam no seu aparelho.',
               style: pw.TextStyle(fontSize: 8, color: muted),
             ),
           ],

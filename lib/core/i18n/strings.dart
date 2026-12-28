@@ -4,7 +4,7 @@ class Strings {
   final bool urdu;
   const Strings(this.urdu);
 
-  String get appName => 'Caixa e Fiado';
+  String get appName => 'Controle de Fiado e Caixa';
   String get dashboard => 'Início';
   String get pos => 'Caixa';
   String get inventory => 'Estoque';

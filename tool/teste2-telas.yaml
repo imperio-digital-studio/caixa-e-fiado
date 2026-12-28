@@ -1,0 +1,25 @@
+# TESTE 2 — Clica nas telas principais (Maestro)
+# Pega: botão que trava, tela em branco, texto em inglês, doação sumida.
+appId: br.com.imperiodigital.caixaefiado
+---
+- launchApp
+- assertVisible: "Apoiar o app ❤️"
+- assertVisible: "QR Code"
+- tapOn: "Caixa"
+- assertVisible: "Venda atual"
+- tapOn: "Estoque"
+- assertVisible: "Novo produto"
+- tapOn: "Fiado"
+- assertVisible: "Novo nome"
+- tapOn: "Caixa do dia"
+- assertVisible: "Despesas"
+- tapOn: "Relatórios"
+- assertVisible: "Vendas do mês"
+- tapOn: "Ajustes"
+- assertVisible: "Tema"
+- assertVisible: "Claro"
+- assertVisible: "Escuro"
+- scroll
+- assertVisible: "Apoiar o app ❤️"
+- tapOn: "Início"
+- assertVisible: "Apoiar o app ❤️"

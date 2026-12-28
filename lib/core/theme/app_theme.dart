@@ -1,4 +1,29 @@
 import 'package:flutter/material.dart';
+import 'package:hive/hive.dart';
+
+/// Tema escolhido pela pessoa (claro, escuro ou automático), guardado
+/// no aparelho para continuar igual quando reabrir o app.
+final temaNotifier = ValueNotifier<ThemeMode>(ThemeMode.system);
+
+ThemeMode temaDoTexto(String? texto) => switch (texto) {
+      'claro' => ThemeMode.light,
+      'escuro' => ThemeMode.dark,
+      _ => ThemeMode.system,
+    };
+
+String textoDoTema(ThemeMode modo) => switch (modo) {
+      ThemeMode.light => 'claro',
+      ThemeMode.dark => 'escuro',
+      ThemeMode.system => 'automatico',
+    };
+
+Future<void> guardarTema(ThemeMode modo) async {
+  temaNotifier.value = modo;
+  if (Hive.isBoxOpen('caixa_e_fiado_box')) {
+    await Hive.box<String>('caixa_e_fiado_box')
+        .put('tema', textoDoTema(modo));
+  }
+}
 
 /// Tema do Controle de Fiado e Caixa (Império Digital): azul royal da categoria
 /// vendas/fiado, claro, escuro e automático do sistema.

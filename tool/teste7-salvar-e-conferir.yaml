@@ -9,7 +9,6 @@ appId: br.com.imperiodigital.caixaefiado
 - tapOn: ".*Novo nome.*"
 - tapOn: ".*Nome.*"
 - inputText: "Teste Império"
-- hideKeyboard
 - tapOn: ".*Salvar.*"
 - assertVisible: ".*Teste Império.*"
 - stopApp

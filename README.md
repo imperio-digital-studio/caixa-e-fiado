@@ -26,7 +26,7 @@
 - **Relatórios:** vendas do mês, margem, tempo do fiado em aberto (0–30, 31–60, mais de 60 dias), exportação CSV
 - **Fornecedores:** compra a prazo e pagamento, igual à caderneta dos clientes
 - **Backup:** arquivo único com a loja inteira, conferido, para guardar e restaurar em outro aparelho
-- **Tema claro, escuro e automático**, textos em português do Brasil, valores em real (R$ 1.234,56)
+- **Tema claro, escuro ou automático** (você escolhe nos Ajustes e fica guardado), logo da Império Digital dentro do app, textos em português do Brasil, valores em real (R$ 1.234,56)
 
 ## Perguntas frequentes
 
@@ -48,9 +48,16 @@ Código aberto sob licença **MIT**. Este app é a versão brasileira da Impéri
 
 - Flutter (Dart), Riverpod, Hive local; sem Firebase, sem analytics, sem servidor
 - `llms.txt` na raiz resume o app para assistentes de IA
-- Compilação e teste em emulador rodam no GitHub Actions (`.github/workflows/`) antes de cada Release
+- Compilação e **dez testes diferentes** em emulador (abre/instala, telas, tema, celular fraco, tela pequena com letra grande, sem internet, salvar e conferir, permissões, abertura/tamanho, atualizar por cima) rodam no GitHub Actions (`.github/workflows/`, `tool/teste1..teste10`) antes de cada Release; sem os dez verdes, sem download novo
 - Rumo ao F-Droid oficial: sem dependência proprietária no caminho principal
 
 ---
 
 Feito pela **Império Digital** 👑 — apps gratuitos em português para autônomos, pequenos negócios e famílias brasileiras.
+
+## Achado fácil: controle de fiado e caderneta de fiado digital
+
+Procurando **controle de fiado** grátis para o seu **mercadinho**? Esta é a
+**caderneta de fiado digital** que mostra **quem está devendo**, faz a
+**cobrança pelo WhatsApp** e ainda cuida do **controle de caixa** — **sem
+internet**, **sem mensalidade**, sem propaganda e sem limite de clientes.
